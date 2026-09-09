@@ -8,6 +8,9 @@ const docsDir = path.join(__dirname, '..', 'docs')
 
 const IGNORE_DIRS = ['.vitepress', 'public', 'node_modules', '.git', 'tags', 'scripts']
 
+// 临时隐藏的栏目：不生成导航/侧边栏/标签云，但保留源文件，需要恢复时从此处移除即可
+const HIDDEN_DIRS = ['江苏省考备考']
+
 const DISPLAY_NAMES = {
   javascript: 'JavaScript',
   react: 'React',
@@ -26,8 +29,7 @@ const DISPLAY_NAMES = {
   'learning-roadmap': 'AI 应用工程师学习路线',
   weekly: '每周学习计划',
   'scraping-guide': '爬虫指南',
-  '公考备考': '公考备考',
-  '江苏省考备考': '江苏省考备考'
+  '公考备考': '公考备考'
 }
 
 const TOP_LEVEL_ORDER = ['javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
@@ -157,6 +159,7 @@ function discoverCategories() {
   const categoryNames = fs.readdirSync(docsDir)
     .filter(name => {
       if (IGNORE_DIRS.includes(name) || name.startsWith('.')) return false
+      if (HIDDEN_DIRS.includes(name)) return false
       const fullPath = path.join(docsDir, name)
       return fs.statSync(fullPath).isDirectory() && hasMarkdownContent(fullPath)
     })
@@ -240,6 +243,7 @@ function collectArticles(directory, segments = []) {
   for (const entry of entries) {
     if (entry.name.startsWith('.')) continue
     if (IGNORE_DIRS.includes(entry.name) && segments.length === 0) continue
+    if (HIDDEN_DIRS.includes(entry.name) && segments.length === 0) continue
 
     const fullPath = path.join(directory, entry.name)
 
@@ -405,7 +409,6 @@ function updateConfigFile() {
     `{ text: 'Python', link: '/python/' }`,
     `{ text: '开发环境', items: [{ text: '环境安装', link: '/environment/' }, { text: '实操指南', link: '/实操指南/' }, { text: 'Mac', link: '/mac/' }] }`,
     `{ text: '公考备考', link: '/公考备考/' }`,
-    `{ text: '江苏省考备考', link: '/江苏省考备考/' }`,
     `{ text: '威海行程书', link: '/weihai-trip-2026/', target: '_blank', rel: 'noopener' }`
   ]
 

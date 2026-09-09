@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>威海慢游 · 2026 国庆小众深度 6 天 5 晚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EEE5; --ink:#0F1B24; --coral:#C64B32; --sand:#C9B48C;
+  --ink-soft:#33454f; --line:rgba(15,27,36,.16); --line-inv:rgba(242,238,229,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC",serif;font-weight:500;overflow-x:hidden}
+::selection{background:var(--coral);color:var(--paper)}
+.mono{font-family:"IBM Plex Mono",monospace}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;mix-blend-mode:difference;color:#fff}
+.topbar .bar{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);font-size:12px;letter-spacing:.14em}
+.topbar .logo{font-weight:900;font-size:14px;letter-spacing:.28em}
+.topbar nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{opacity:.75;transition:opacity .3s;white-space:nowrap}
+.topbar nav a:hover{opacity:1}
+.topbar .cta{border:1px solid #fff;padding:7px 14px;border-radius:99px;white-space:nowrap;transition:background .3s,color .3s}
+.topbar .cta:hover{background:#fff;color:#000}
+
+/* ---------- side rail ---------- */
+.rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:80;mix-blend-mode:difference;color:#fff;display:flex;flex-direction:column;align-items:center;gap:18px}
+.rail .vt{writing-mode:vertical-rl;font-size:11px;letter-spacing:.5em;opacity:.8}
+.rail .prog{width:1px;height:120px;background:rgba(255,255,255,.25);position:relative}
+.rail .prog i{position:absolute;top:0;left:0;width:1px;height:0;background:#fff;display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:-12% 0 0 0;background:url("%%B64_HERO%%") center 32%/cover no-repeat;will-change:transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,36,.42) 0%,rgba(15,27,36,.08) 42%,rgba(15,27,36,.82) 100%)}
+.hero .inner{position:relative;width:100%;padding:0 clamp(20px,4vw,56px) clamp(36px,6vh,72px)}
+.hero .kicker{color:var(--sand);font-size:12px;letter-spacing:.34em;margin-bottom:14px}
+.hero h1{color:#fff;font-weight:900;font-size:clamp(72px,15.5vw,220px);line-height:.98;letter-spacing:.01em}
+.hero h1 .ch{display:inline-block}
+.hero .eng{color:rgba(255,255,255,.72);font-size:clamp(12px,1.4vw,16px);letter-spacing:.5em;margin-top:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.28);color:#fff}
+.hero .meta div{padding:16px 28px 4px 0;margin-right:28px}
+.hero .meta b{display:block;font-size:clamp(18px,2.2vw,26px);font-weight:900}
+.hero .meta span{font-size:11px;letter-spacing:.2em;opacity:.65}
+.hero .scrollhint{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(36px,6vh,72px);color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.3em;opacity:.8}
+.hero .scrollhint .line{width:1px;height:56px;background:#fff;transform-origin:top;animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--sand);overflow:hidden;border-top:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv)}
+.marquee .track{display:flex;width:max-content;animation:mq 30s linear infinite;padding:14px 0}
+.marquee span{font-size:13px;letter-spacing:.32em;padding:0 34px;white-space:nowrap}
+.marquee i{color:var(--coral);font-style:normal;padding:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec-head{display:flex;align-items:baseline;gap:22px;padding:clamp(64px,10vh,120px) 0 34px;border-bottom:1px solid var(--line)}
+.sec-head .no{font-size:12px;letter-spacing:.3em;color:var(--coral)}
+.sec-head h2{font-weight:900;font-size:clamp(34px,5.4vw,68px);line-height:1.05}
+.sec-head .sub{margin-left:auto;font-size:11px;letter-spacing:.22em;color:var(--ink-soft);text-align:right;max-width:300px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .sec-head{border-color:var(--line-inv)}
+.dark .sec-head .sub{color:rgba(242,238,229,.6)}
+
+/* ---------- overview: schematic + transport ---------- */
+.ov-grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:clamp(28px,4vw,64px);padding:44px 0 80px}
+.mapbox{border:1px solid var(--line);background:#EDE7DA;padding:26px;position:relative}
+.mapbox .cap{font-size:10px;letter-spacing:.24em;color:var(--ink-soft);margin-top:14px;display:flex;align-items:center;gap:8px}
+.mapbox svg{width:100%;height:auto;display:block}
+.tcards{display:grid;gap:14px}
+.tcard{border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:46px 1fr auto;gap:18px;align-items:center;background:rgba(255,255,255,.4)}
+.tcard .ic{width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tcard h3{font-size:19px;font-weight:900;margin-bottom:5px}
+.tcard p{font-size:13px;color:var(--ink-soft);line-height:1.75}
+.tcard .price{text-align:right}
+.tcard .price b{display:block;font-size:20px;font-weight:900;color:var(--coral)}
+.tcard .price span{font-size:10px;letter-spacing:.14em;color:var(--ink-soft)}
+.badge{display:inline-block;font-size:10px;letter-spacing:.16em;border:1px solid currentColor;border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+.badge.hot{color:var(--coral);border-color:var(--coral)}
+
+/* ---------- booking timeline ---------- */
+.book-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line-inv);border:1px solid var(--line-inv);margin:44px 0 80px}
+.book{background:var(--ink);padding:26px 22px 30px;position:relative;transition:background .4s}
+.book:hover{background:#16262f}
+.book .d{font-size:clamp(20px,2.4vw,30px);font-weight:900;color:var(--sand);letter-spacing:.02em}
+.book .t{margin:12px 0 8px;font-size:15px;font-weight:700}
+.book p{font-size:12px;line-height:1.8;color:rgba(242,238,229,.62)}
+.book .urgent{position:absolute;top:26px;right:20px;width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,75,50,.6)}70%{box-shadow:0 0 0 10px rgba(198,75,50,0)}100%{box-shadow:0 0 0 0 rgba(198,75,50,0)}}
+
+/* ---------- days ---------- */
+.day{display:grid;grid-template-columns:1fr minmax(300px,420px);gap:clamp(28px,5vw,80px);padding:clamp(56px,9vh,110px) 0;border-bottom:1px solid var(--line)}
+.day:last-of-type{border-bottom:none}
+.day .dno{font-weight:900;font-size:clamp(84px,12vw,168px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink);letter-spacing:-.02em}
+.day .dmeta{margin:18px 0 6px;font-size:12px;letter-spacing:.26em;color:var(--coral)}
+.day h3{font-size:clamp(26px,3.4vw,42px);font-weight:900;line-height:1.2;margin-bottom:8px}
+.day .dintro{font-size:14px;color:var(--ink-soft);line-height:1.9;max-width:560px;margin-bottom:30px}
+.tl{position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl .rail-line{position:absolute;left:8px;top:6px;width:1px;height:100%;background:var(--coral);transform-origin:top;transform:scaleY(0)}
+.stop{position:relative;padding:0 0 26px 8px}
+.stop:last-child{padding-bottom:4px}
+.stop .dot{position:absolute;left:-30px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--coral)}
+.stop .time{font-size:11px;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stop .time .chip{border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:10px;display:inline-flex;align-items:center;gap:5px}
+.stop h4{font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stop h4 .links{display:inline-flex;gap:6px}
+.stop h4 .links a{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft);transition:all .3s}
+.stop h4 .links a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stop p{font-size:13px;color:var(--ink-soft);line-height:1.8;margin-top:5px;max-width:560px}
+.stop .tip{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font-size:11px;letter-spacing:.06em;color:var(--coral)}
+.photo-col{position:relative}
+.photo-stick{position:sticky;top:96px}
+.photo-card{overflow:hidden;border:1px solid var(--line)}
+.photo-card img{width:100%;height:340px;object-fit:cover;transform:scale(1.12);will-change:transform}
+.photo-card figcaption{padding:13px 16px;font-size:11px;letter-spacing:.2em;color:var(--ink-soft);border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.multi{display:grid;gap:14px}
+.multi .photo-card img{height:220px}
+
+/* ---------- food ---------- */
+.food-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:clamp(28px,4vw,64px);padding:44px 0 80px}
+.food-photo{position:sticky;top:96px;align-self:start}
+.food-photo .photo-card img{height:480px}
+.food-col h4{font-size:20px;font-weight:900;margin:26px 0 14px;display:flex;align-items:center;gap:12px}
+.food-col h4:first-child{margin-top:0}
+.food-col h4 .rule{flex:1;height:1px;background:var(--line-inv)}
+.dish{display:grid;grid-template-columns:30px 1fr auto;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line-inv);align-items:start}
+.dish .ic{color:var(--sand);margin-top:2px}
+.dish b{font-size:15px;font-weight:700}
+.dish p{font-size:12px;color:rgba(242,238,229,.6);line-height:1.7;margin-top:3px}
+.dish .pp{text-align:right;font-size:12px;color:var(--sand);white-space:nowrap}
+.dish .pp span{display:block;font-size:10px;color:rgba(242,238,229,.5);margin-top:3px}
+
+/* ---------- stay ---------- */
+.stay-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:44px 0 0}
+.stay{border:1px solid var(--line);padding:28px;background:rgba(255,255,255,.4);display:flex;flex-direction:column;gap:12px}
+.stay .tag{align-self:flex-start;font-size:10px;letter-spacing:.2em;background:var(--ink);color:var(--paper);padding:4px 12px;border-radius:99px}
+.stay .tag.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.stay h3{font-size:clamp(22px,2.6vw,30px);font-weight:900}
+.stay .addr{font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.stay p{font-size:13px;color:var(--ink-soft);line-height:1.85}
+.stay .row{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.stay .row b{font-size:24px;font-weight:900;color:var(--coral)}
+.stay .row span{font-size:10px;letter-spacing:.14em;color:var(--ink-soft)}
+.stay-note{padding:18px 0 80px;font-size:12px;color:var(--ink-soft);display:flex;gap:10px;align-items:center}
+
+/* ---------- dodge ---------- */
+.dodge-rows{margin:44px 0 80px;border-top:1px solid var(--line-inv)}
+.drow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-inv);align-items:baseline}
+.drow.head{font-size:10px;letter-spacing:.26em;color:rgba(242,238,229,.5);padding-bottom:12px}
+.drow h4{font-size:17px;font-weight:900}
+.drow div{font-size:12.5px;line-height:1.75;color:rgba(242,238,229,.72)}
+.drow .win{color:var(--sand);font-weight:700}
+
+/* ---------- budget ---------- */
+.budget{display:grid;grid-template-columns:1fr minmax(280px,380px);gap:clamp(28px,4vw,64px);padding:44px 0 80px;align-items:end}
+.bars .bar-row{margin-bottom:22px}
+.bars .bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.bars .bl b{font-weight:900}
+.bars .bl .num{font-family:"IBM Plex Mono",monospace;color:var(--ink-soft)}
+.bars .track{height:10px;background:rgba(15,27,36,.08)}
+.bars .fill{height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.bars .fill.coral{background:var(--coral)}
+.total{border:1px solid var(--ink);padding:30px}
+.total .lab{font-size:11px;letter-spacing:.26em;color:var(--ink-soft)}
+.total .big{font-size:clamp(40px,5vw,58px);font-weight:900;line-height:1.1;margin:10px 0}
+.total .per{font-size:13px;color:var(--ink-soft);line-height:1.9;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+
+/* ---------- risk ---------- */
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-inv);border:1px solid var(--line-inv);margin:44px 0 30px}
+.risk{background:var(--ink);padding:26px 24px}
+.risk .ic{color:var(--sand);margin-bottom:14px}
+.risk h4{font-size:16px;font-weight:900;margin-bottom:10px}
+.risk p{font-size:12.5px;line-height:1.85;color:rgba(242,238,229,.66)}
+.phones{display:flex;flex-wrap:wrap;gap:14px 34px;padding:0 0 80px;font-size:12px;color:rgba(242,238,229,.7)}
+.phones b{color:var(--sand);font-weight:700;letter-spacing:.06em}
+
+/* ---------- data & checklist ---------- */
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);padding:44px 0 60px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px}
+.legend div{display:flex;align-items:center;gap:9px;font-size:12px}
+.dotc{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dotc.g{background:#3E7C4F}.dotc.y{background:#C9A227}.dotc.w{background:#9AA5A9}
+.src{font-size:12.5px;line-height:2.05;color:var(--ink-soft)}
+.src b{color:var(--ink);font-weight:700}
+.checks{list-style:none}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.7}
+.checks .box{width:17px;height:17px;border:1.5px solid var(--ink);flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;color:var(--coral)}
+footer{border-top:1px solid var(--line);padding:34px 0 46px}
+footer .fin{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:11px;color:var(--ink-soft);line-height:1.9;letter-spacing:.06em}
+
+/* ---------- reveal helpers (initial states set by JS only) ---------- */
+.big-quote{padding:clamp(70px,12vh,140px) 0;text-align:center}
+.big-quote p{font-weight:900;font-size:clamp(26px,4.6vw,56px);line-height:1.5;max-width:1000px;margin:0 auto}
+.big-quote .em{color:var(--coral)}
+.big-quote .who{margin-top:22px;font-size:11px;letter-spacing:.3em;color:var(--ink-soft)}
+
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:960px){
+  .ov-grid,.food-grid,.data-grid{grid-template-columns:1fr}
+  .day{grid-template-columns:1fr}
+  .photo-stick{position:static}
+  .stay-grid{grid-template-columns:1fr}
+  .book-rail{grid-template-columns:1fr 1fr}
+  .risk-grid{grid-template-columns:1fr}
+  .drow{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .drow.head{display:none}
+  .budget{grid-template-columns:1fr}
+  .topbar nav{display:none}
+  .hero .scrollhint{display:none}
+  .food-photo{position:static}
+  .food-photo .photo-card img{height:300px}
+}
+</style>
+</head>
+<body>
+
+<!-- top bar -->
+<div class="topbar">
+  <div class="bar mono">
+    <a class="logo" href="#top">威海 WEIHAI</a>
+    <nav class="mono">
+      <a href="#route">路线</a><a href="#booking">抢票</a><a href="#days">行程</a><a href="#food">美食</a><a href="#stay">住宿</a><a href="#dodge">错峰</a><a href="#budget">预算</a><a href="#risk">风险</a><a href="#data">清单</a>
+    </nav>
+    <a class="cta mono" href="#booking">9.18 抢去程票</a>
+  </div>
+</div>
+
+<!-- side rail -->
+<div class="rail mono">
+  <span class="vt">威海 · 国庆 2026 · 小众深度游</span>
+  <div class="prog"><i id="progFill"></i></div>
+  <span class="vt" style="letter-spacing:.3em;opacity:.5">SCROLL</span>
+</div>
+
+<!-- hero -->
+<header class="hero" id="top">
+  <div class="bg" id="heroBg"></div>
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="kicker mono">2026 国庆 · 避开人流的小众深度游 · 东台出发</div>
+    <h1 id="heroTitle">威海慢游</h1>
+    <div class="eng mono">WEIHAI · SLOW COAST DAYS · 6D5N</div>
+    <div class="meta">
+      <div><b>6 天 5 晚</b><span class="mono">10.1 — 10.6</span></div>
+      <div><b>2 人出行</b><span class="mono">松弛节奏 · 每日 3-4 站</span></div>
+      <div><b>约 ¥7,200</b><span class="mono">两人总预算 · 参考价</span></div>
+      <div><b>4 晚连住</b><span class="mono">韩乐坊 · 步行到海边</span></div>
+    </div>
+  </div>
+  <div class="scrollhint mono"><span>SCROLL</span><div class="line"></div></div>
+</header>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="track mono" id="mqTrack">
+    <span>避开人流<i> · </i>小众深度<i> · </i>松弛不赶路<i> · </i>海鲜与韩餐<i> · </i>离岛渔村<i> · </i>英租老洋房<i> · </i>环海路<i> · </i>搁浅巨轮<i> · </i>码头市集<i> · </i></span>
+    <span>避开人流<i> · </i>小众深度<i> · </i>松弛不赶路<i> · </i>海鲜与韩餐<i> · </i>离岛渔村<i> · </i>英租老洋房<i> · </i>环海路<i> · </i>搁浅巨轮<i> · </i>码头市集<i> · </i></span>
+  </div>
+</div>
+
+<!-- 01 route overview -->
+<section id="route">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">01</span>
+      <h2>路线总览</h2>
+      <div class="sub mono">自驾 + 动车接驳<br>车次与车程均经核实</div>
+    </div>
+    <div class="ov-grid">
+      <div class="mapbox">
+        <svg viewBox="0 0 400 660" role="img" aria-label="路线示意图">
+          <defs>
+            <style>
+              .lb{font-family:"IBM Plex Mono",monospace;font-size:10px;fill:#0F1B24;letter-spacing:.08em}
+              .lbs{font-family:"IBM Plex Mono",monospace;font-size:8.5px;fill:#33454f}
+              .ct{font-family:"Noto Serif SC",serif;font-weight:900;fill:#0F1B24}
+            </style>
+          </defs>
+          <!-- sea -->
+          <path d="M40 470 Q120 430 200 455 T380 420 L380 660 L40 660 Z" fill="#DCE4E2" opacity=".55"/>
+          <!-- land route: dongtai -> lyg -->
+          <circle cx="92" cy="596" r="5" fill="#0F1B24"/>
+          <text x="106" y="600" class="ct" font-size="15">东台</text>
+          <text x="106" y="614" class="lbs">10.1 午后 13:30 出发</text>
+          <path d="M92 590 C86 540 78 500 84 452" stroke="#0F1B24" stroke-width="1.6" fill="none"/>
+          <text x="30" y="520" class="lbs" transform="rotate(-84 30 520)">G15 沈海高速 · 263km · 约3h</text>
+          <!-- lyg -->
+          <circle cx="86" cy="444" r="5" fill="#0F1B24"/>
+          <text x="100" y="448" class="ct" font-size="15">连云港</text>
+          <text x="100" y="462" class="lbs">宿 1 晚 · 车停 P2（15元/天封顶）</text>
+          <!-- train to weihai -->
+          <path d="M92 438 C150 400 210 380 268 372" stroke="#C64B32" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+          <text x="128" y="398" class="lb" fill="#C64B32">D2152 · 11:08→14:36 · 3h28m</text>
+          <text x="140" y="412" class="lb" fill="#C64B32">D2151 · 15:13→18:51（10.6 返程）</text>
+          <!-- weihai hub -->
+          <circle cx="276" cy="368" r="6" fill="#C64B32"/>
+          <text x="288" y="364" class="ct" font-size="16">威海</text>
+          <text x="288" y="378" class="lbs">威海站 · 韩乐坊 4 晚连住</text>
+          <!-- city coast line -->
+          <path d="M276 362 C268 330 262 300 252 272 C242 244 218 226 196 216 C172 205 148 204 128 214" stroke="#0F1B24" stroke-width="1.4" fill="none"/>
+          <g class="lbs">
+            <circle cx="268" cy="318" r="3.4" fill="#0F1B24"/><text x="276" y="314" class="lbs">悦海公园 · 威海公园（D2）</text>
+            <circle cx="258" cy="282" r="3.4" fill="#0F1B24"/><text x="266" y="278" class="lbs">海源公园·合庆码头（D5）</text>
+            <circle cx="246" cy="256" r="3.4" fill="#0F1B24"/><text x="254" y="252" class="lbs">半月湾（D3）</text>
+            <circle cx="228" cy="236" r="3.4" fill="#C64B32"/><text x="236" y="232" class="lbs">猫头山（D3）</text>
+            <circle cx="196" cy="216" r="3.4" fill="#0F1B24"/><text x="164" y="206" class="lbs">葡萄滩 · 孙家疃（D3）</text>
+            <circle cx="160" cy="209" r="3.4" fill="#0F1B24"/><text x="118" y="199" class="lbs">金沙滩（D3）</text>
+            <circle cx="128" cy="214" r="3.4" fill="#0F1B24"/><text x="60" y="224" class="lbs">火炬八街 · 国际海水浴场（D3）</text>
+          </g>
+          <!-- liugong island -->
+          <circle cx="306" cy="300" r="4" fill="none" stroke="#0F1B24" stroke-width="1.4"/>
+          <text x="312" y="304" class="lbs">刘公岛（D5 早班船）</text>
+          <!-- rongcheng line -->
+          <path d="M282 374 C320 388 340 396 352 410 C366 426 362 446 350 458" stroke="#0F1B24" stroke-width="1.4" fill="none" stroke-dasharray="2 4"/>
+          <circle cx="330" cy="392" r="3.4" fill="#0F1B24"/><text x="304" y="384" class="lbs">那香海（D4 日落）</text>
+          <circle cx="350" cy="414" r="3.4" fill="#0F1B24"/><text x="306" y="428" class="lbs">鸡鸣岛（D4）</text>
+          <circle cx="358" cy="444" r="3.4" fill="#C64B32"/><text x="294" y="462" class="lbs">布鲁威斯（D4 清晨）</text>
+          <circle cx="348" cy="458" r="3.4" fill="#0F1B24"/><text x="298" y="478" class="lbs">海驴岛（D4 上午）</text>
+          <!-- legend -->
+          <text x="26" y="40" class="ct" font-size="17">东台 → 连云港 → 威海</text>
+          <text x="26" y="58" class="lbs">红色虚线 = 动车 ｜ 实线 = 自驾/当地动线 ｜ 红点 = 本次锚点</text>
+        </svg>
+        <div class="cap mono"><i data-lucide="pen-line" style="width:12px;height:12px"></i>示意图 · 非等比例 · 不代表真实地理边界与行政区划</div>
+      </div>
+      <div class="tcards">
+        <div class="tcard">
+          <div class="ic"><i data-lucide="car" style="width:20px;height:20px"></i></div>
+          <div>
+            <h3>10.1 自驾 东台 → 连云港<span class="badge hot">午后错峰</span></h3>
+            <p>13:30 出发避开 6-11 点出城峰，G15 沈海高速 263km 约 3h（高德实测），国庆高速免费，中途服务区休整 1 次，17:00 前抵达。</p>
+          </div>
+          <div class="price"><b>263km</b><span class="mono">约 3h</span></div>
+        </div>
+        <div class="tcard">
+          <div class="ic"><i data-lucide="train-front" style="width:20px;height:20px"></i></div>
+          <div>
+            <h3>10.2 D2152 连云港 11:08 → 威海 14:36</h3>
+            <p>直达动车 3h28m，与用户指定时刻完全一致。注意：该车次日常二等座即常售罄，国庆必须 9.18 卡点抢 + 候补兜底。</p>
+          </div>
+          <div class="price"><b>¥204-212</b><span class="mono">二等/人 · 参考价</span></div>
+        </div>
+        <div class="tcard">
+          <div class="ic"><i data-lucide="train-front" style="width:20px;height:20px"></i></div>
+          <div>
+            <h3>10.6 D2151 威海 15:13 → 连云港 18:51</h3>
+            <p>返程同样直达，上午还能逛古陌早市。19:00 P2 取车，夜行 263km 约 3h，22:00 前回到东台。</p>
+          </div>
+          <div class="price"><b>约 ¥204</b><span class="mono">二等/人 · 参考价</span></div>
+        </div>
+        <div class="tcard">
+          <div class="ic"><i data-lucide="square-parking" style="width:20px;height:20px"></i></div>
+          <div>
+            <h3>连云港站 P2 停车场</h3>
+            <p>15 元/天封顶且节假日同价（P1 节假日 30 元/天），官方政风热线口径。停 5 天约 75 元，距站房约 500m，10.2 上午 9:45 前入库。</p>
+          </div>
+          <div class="price"><b>约 ¥75</b><span class="mono">5 天 · 参考价</span></div>
+        </div>
+        <div class="tcard">
+          <div class="ic"><i data-lucide="bus" style="width:20px;height:20px"></i></div>
+          <div>
+            <h3>威海当地：观光巴士 + 骑行 + 打车</h3>
+            <p>千里山海一日联票 48 元/人（5 条线随上随下，5-10 月旺季运营覆盖国庆）；环海路观光巴士 20 元随上随下；D4 荣成线打车往返约 200 元，去程即约返程车。</p>
+          </div>
+          <div class="price"><b>¥48</b><span class="mono">联票/人 · 参考价</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 booking -->
+<section id="booking" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">02</span>
+      <h2>抢票日历</h2>
+      <div class="sub mono">全程最紧急的一件事<br>按时间顺序执行</div>
+    </div>
+    <div class="book-rail">
+      <div class="book">
+        <span class="urgent"></span>
+        <div class="d mono">现在</div>
+        <div class="t">订酒店（可取消）</div>
+        <p>国庆威海酒店上浮 40-80%，海景房最高翻倍。先锁可免费取消的房，行程微调无损失。</p>
+      </div>
+      <div class="book">
+        <span class="urgent"></span>
+        <div class="d mono">9.18</div>
+        <div class="t">抢去程 D2152</div>
+        <p>12306 提前 15 天（含当天）起售，各站起售时刻不同——提前在 12306 查"起售时间"并设闹钟，开售即抢 + 同时候补。</p>
+      </div>
+      <div class="book">
+        <div class="d mono">9.22</div>
+        <div class="t">抢返程 D2151</div>
+        <p>威海 15:13 → 连云港 18:51。若售罄，备选 10.6 上午 D2923（威海 06:33 → 连云港 10:28）。</p>
+      </div>
+      <div class="book">
+        <div class="d mono">9.25 起</div>
+        <div class="t">约景区实名票</div>
+        <p>刘公岛（抢 7:30-9:30 第一时段）、鸡鸣岛、海驴岛全部提前网购实名票，国庆现场大概率排队或无票。</p>
+      </div>
+      <div class="book">
+        <div class="d mono">10.3 晚</div>
+        <div class="t">约日出专线（自选）</div>
+        <p>观光巴士日出专线 4:30-8:00 运行，需提前一天 18:00 前预约，想看猫头山/半月湾日出再约。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 days -->
+<section id="days">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">03</span>
+      <h2>每日动线</h2>
+      <div class="sub mono">每日 3-4 站 + 2-3 餐<br>地理顺路 · 不折返不赶场</div>
+    </div>
+
+    <!-- D1 -->
+    <div class="day">
+      <div>
+        <div class="dno">D1</div>
+        <div class="dmeta mono">10.1 周四 · 转场日 · 自驾 263km</div>
+        <h3>午后出城，夜宿连云港</h3>
+        <p class="dintro">国庆首日上午是出城最高峰，我们把出发压到午后—— G15 一路向北，傍晚抵达，用一顿本地夜市结束第一天，为明早的动车养足精神。</p>
+        <div class="tl">
+          <div class="rail-line"></div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">13:30<span class="chip"><i data-lucide="car" style="width:11px;height:11px"></i>G15 沈海高速 · 免费</span></div>
+            <h4>东台出发<a class="links" href="https://www.amap.com/search?query=东台市人民政府" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a></h4>
+            <p>263km 约 3h（高德实测），避开 6-11 点出城峰；滨海/响水服务区休整 1 次。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">17:00<span class="chip"><i data-lucide="bed-double" style="width:11px;height:11px"></i>宿 · 连云港站旁</span></div>
+            <h4>入住车站旁酒店</h4>
+            <p>全季/亚朵连云港站店，参考价 350-500 元/晚，明早步行进站，赶 11:08 的火车毫无压力。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">18:30<span class="chip"><i data-lucide="utensils" style="width:11px;height:11px"></i>晚餐</span></div>
+            <h4>盐河巷历史文化街区夜市<a class="links" href="https://www.amap.com/search?query=盐河巷历史文化街区" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=盐河巷 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>本地人的烟火气：海鲜烧烤、板浦凉粉、赣榆煎饼，想猎奇可试灌云豆丹。打车约 15 元。</p>
+            <span class="tip"><i data-lucide="alarm-clock" style="width:12px;height:12px"></i>今晚确认 9.18 抢票闹钟已设好——这趟车日常就常售罄</span>
+          </div>
+        </div>
+      </div>
+      <div class="photo-col"><div class="photo-stick">
+        <figure class="photo-card">
+          <img src="%%B64_HEQING%%" alt="渔港傍晚" data-parallax>
+          <figcaption class="mono"><span>TRANSIT DAY</span><span>263KM</span></figcaption>
+        </figure>
+      </div></div>
+    </div>
+
+    <!-- D2 -->
+    <div class="day">
+      <div>
+        <div class="dno">D2</div>
+        <div class="dmeta mono">10.2 周五 · 抵达日 · 动车 3h28m</div>
+        <h3>动车进威海，韩乐坊第一夜</h3>
+        <p class="dintro">半天在途，半天留给城市第一印象：灯塔、大相框、日落剪影，再用一锅脊骨汤和夜市小吃打开威海——今天是全程最松的一天。</p>
+        <div class="tl">
+          <div class="rail-line"></div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">09:45<span class="chip"><i data-lucide="square-parking" style="width:11px;height:11px"></i>P2 停车 · 15元/天</span></div>
+            <h4>车入 P2 → 10:20 进站</h4>
+            <p>国庆安检排队长，预留 45 分钟；P2 距站房约 500m，5 天约 75 元。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">11:08 - 14:36<span class="chip"><i data-lucide="train-front" style="width:11px;height:11px"></i>D2152</span></div>
+            <h4>连云港 → 威海</h4>
+            <p>车上简餐，靠左窗位后半程可看海。二等 ¥204-212/人（参考价）。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">15:00<span class="chip"><i data-lucide="bed-double" style="width:11px;height:11px"></i>入住 · 连住 4 晚</span></div>
+            <h4>全季酒店（威海站韩乐坊店）<a class="links" href="https://www.amap.com/search?query=全季酒店威海站韩乐坊店" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a></h4>
+            <p>威海站打车 11 分钟（1.9km），2026 新开业，之后 4 天都以此为圆心放射状游玩，不挪窝。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">16:30<span class="chip"><i data-lucide="footprints" style="width:11px;height:11px"></i>步行 8 分钟</span></div>
+            <h4>悦海公园 → 威海公园大相框<a class="links" href="https://www.amap.com/search?query=威海公园" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=威海公园大相框 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>白色灯塔 + 10 米巨框与刘公岛同框，17:30 日落剪影是今天的高光；滨海步道平缓好走。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">18:30<span class="chip"><i data-lucide="soup" style="width:11px;height:11px"></i>晚餐 · 人均 ¥45</span></div>
+            <h4>真利味脊骨汤锅<a class="links" href="https://www.xiaohongshu.com/search_result?keyword=真利味脊骨汤锅 威海" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>土豆脊骨汤咕嘟到脱骨，加份辛拉面收尾，辣白菜无限续；17:30 前到店避开 18-20 点等位峰。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">19:30<span class="chip"><i data-lucide="moon-star" style="width:11px;height:11px"></i>夜市</span></div>
+            <h4>韩乐坊夜市<a class="links" href="https://www.amap.com/search?query=韩乐坊" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=韩乐坊夜市 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>辣鸡爪年糕锅 40 元小锅够 2 人、鱼饼年糕串、鸡蛋汉堡、榴莲芝士饼；本家咖啡的蜂蜜黄油拿铁收尾，顺路韩国超市买零食。</p>
+          </div>
+        </div>
+      </div>
+      <div class="photo-col"><div class="photo-stick">
+        <figure class="photo-card">
+          <img src="%%B64_FOOD%%" alt="脊骨汤锅与鲅鱼水饺" data-parallax>
+          <figcaption class="mono"><span>HANLEFANG NIGHT</span><span>DAY 2</span></figcaption>
+        </figure>
+      </div></div>
+    </div>
+
+    <!-- D3 -->
+    <div class="day">
+      <div>
+        <div class="dno">D3</div>
+        <div class="dmeta mono">10.3 周六 · 海岸自然日 · 环海路西线</div>
+        <h3>猫头山的果冻海，浴场日落</h3>
+        <p class="dintro">今天是威海海岸线的精华横切：清晨猫头山人最少，午后北线沙滩分散人流，火炬八街我们只去傍晚场——网红点全部错峰拿下。</p>
+        <div class="tl">
+          <div class="rail-line"></div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">07:30<span class="chip"><i data-lucide="croissant" style="width:11px;height:11px"></i>早餐 · 人均 ¥20</span></div>
+            <h4>神龟馅饼</h4>
+            <p>威海老字号，牛肉馅饼外酥里嫩 + 南瓜粥，本地人早餐标配。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">08:45<span class="chip"><i data-lucide="car-taxi-front" style="width:11px;height:11px"></i>打车 13.8km · 42min · 约¥35</span></div>
+            <h4>半月湾晨走<a class="links" href="https://www.amap.com/search?query=半月湾海滩" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=半月湾 威海 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>安静人少的月牙沙滩，隔湾远眺刘公岛；想更疯一点可约 4:30 日出专线来看海上日出（自选）。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">09:45<span class="chip"><i data-lucide="bus" style="width:11px;height:11px"></i>环海路观光巴士 · ¥20 随上随下</span></div>
+            <h4>猫头山 2 号观景台<a class="links" href="https://www.amap.com/search?query=猫头山" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=猫头山二号观景台 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>果冻色海水天花板，免费。导航搜"猫头山二号观景台"（别只搜猫头山，会绕进村路）；10 点前到人最少，礁石青苔滑，穿防滑鞋。</p>
+            <span class="tip"><i data-lucide="clock" style="width:12px;height:12px"></i>错峰窗口：9:00 前 / 16:00 后</span>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">11:15<span class="chip"><i data-lucide="bike" style="width:11px;height:11px"></i>巴士/骑行 5.5km</span></div>
+            <h4>葡萄滩 + 孙家疃油画小镇<a class="links" href="https://www.amap.com/search?query=孙家疃" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=孙家疃油画小镇 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>海草房 + 彩色房子的童话撞色，海草房咖啡馆看渔船；顺逛靖子码头（15:00 后渔获上岸，人少能淘海螺）。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">12:30<span class="chip"><i data-lucide="utensils" style="width:11px;height:11px"></i>午餐 · 人均 ¥50</span></div>
+            <h4>北方饺子王（国际浴场店）</h4>
+            <p>本地老店，鲅鱼水饺必点，冰凌饺子（冰花煎饺）是招牌彩蛋。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">14:00<span class="chip"><i data-lucide="waves" style="width:11px;height:11px"></i>北环海路</span></div>
+            <h4>金沙滩海水浴场<a class="links" href="https://www.amap.com/search?query=金沙滩海水浴场" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a></h4>
+            <p>观光巴士 2/3 号线站点，沙质不输国际浴场但人少一截，午后沙滩留白 2 小时。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">16:30<span class="chip"><i data-lucide="camera" style="width:11px;height:11px"></i>错峰场</span></div>
+            <h4>火炬八街<a class="links" href="https://www.amap.com/search?query=火炬八街" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=火炬八街 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>日系下坡直通大海。白天 10-16 点排队拍照，我们 16:30 后才到——光线柔、人退潮。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">17:15<span class="chip"><i data-lucide="sunset" style="width:11px;height:11px"></i>日落约 17:40</span></div>
+            <h4>国际海水浴场日落<a class="links" href="https://www.amap.com/search?query=威海国际海水浴场" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a></h4>
+            <p>威海看"橘子海"的默认答案，沙滩平缓，天黑前 20 分钟是蓝调时刻。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">18:30<span class="chip"><i data-lucide="utensils" style="width:11px;height:11px"></i>晚餐 · 人均 ¥40</span></div>
+            <h4>东城路夜市<a class="links" href="https://www.amap.com/search?query=东城路夜市" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a></h4>
+            <p>老牌夜市：威海焖子、烤生蚝、铁板鱿鱼，比韩乐坊更本地。</p>
+          </div>
+        </div>
+      </div>
+      <div class="photo-col"><div class="photo-stick">
+        <figure class="photo-card">
+          <img src="%%B64_HERO%%" alt="环海路海岸" data-parallax>
+          <figcaption class="mono"><span>COASTAL ROAD</span><span>DAY 3</span></figcaption>
+        </figure>
+      </div></div>
+    </div>
+
+    <!-- D4 -->
+    <div class="day">
+      <div>
+        <div class="dno">D4</div>
+        <div class="dmeta mono">10.4 周日 · 离岛渔村日 · 荣成线</div>
+        <h3>搁浅巨轮、鸥岛与海草房</h3>
+        <p class="dintro">全程最远的一天，也是出片率最高的一天：自东向西一路顺回——布鲁威斯的晨光、海驴岛的鸥群、鸡鸣岛的悬崖咖啡、那香海的日落风车，节奏满而不赶。</p>
+        <div class="tl">
+          <div class="rail-line"></div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">07:00<span class="chip"><i data-lucide="car-taxi-front" style="width:11px;height:11px"></i>网约车 43.4km · 64min · 约¥110</span></div>
+            <h4>出发荣成</h4>
+            <p>酒店早餐后出发。<b>上车即约好 18:30 那香海返程车</b>——那香海无公交直达，傍晚临时叫车基本叫不到。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">08:10<span class="chip"><i data-lucide="ship" style="width:11px;height:11px"></i>免费 · 全天开放</span></div>
+            <h4>布鲁威斯号搁浅巨轮<a class="links" href="https://www.amap.com/search?query=布鲁维斯号搁浅巨轮" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=布鲁威斯号 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>2022 年台风搁浅的巴拿马籍货轮，废墟美学地标。8:10 到，旅行团 10 点后才涌入；机位：停车场观景台全景、船头浅滩人船同框、东侧礁石退潮细节。严禁爬船，礁石湿滑。</p>
+            <span class="tip"><i data-lucide="sunrise" style="width:12px;height:12px"></i>6:30-7:30 粉紫霞光最出片，我们赶上晨光尾巴</span>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">09:15<span class="chip"><i data-lucide="coffee" style="width:11px;height:11px"></i>2.4km · 顺路</span></div>
+            <h4>小五队 · 抱海驿站<a class="links" href="https://www.amap.com/search?query=小五队抱海驿站" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=小五队抱海驿站 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>布鲁威斯隔壁的海草房村落，咖啡 + 礁石海岸，不用专程去东楮岛也能摸到海草房。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">10:45<span class="chip"><i data-lucide="bird" style="width:11px;height:11px"></i>船游 50min · ¥120/人</span></div>
+            <h4>海驴岛环岛船游<a class="links" href="https://www.amap.com/search?query=海驴岛" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=海驴岛 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>西霞口龙眼港码头（12.9km/23min），满 10 人流水发船。海蚀崖、礁石岩洞，船上鸥粮 10-20 元；10 月鸥群少于 5-8 月旺季，但海风清爽、排队短。<b>出海前致电 0631-7831288 确认通航</b>（大风大雾会停航）。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">12:15<span class="chip"><i data-lucide="fish" style="width:11px;height:11px"></i>午餐 · 人均 ¥90</span></div>
+            <h4>西霞口渔家乐</h4>
+            <p>清蒸梭子蟹、虾爬子（皮皮虾）时令肥美；点"时价"海鲜先问清单价再下单。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">14:10<span class="chip"><i data-lucide="anchor" style="width:11px;height:11px"></i>船行 20min · 往返 ¥88/人</span></div>
+            <h4>鸡鸣岛<a class="links" href="https://www.amap.com/search?query=鸡鸣岛码头" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=鸡鸣岛 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>悬崖咖啡书吧看海、环岛步道、渔家海草房；最晚 17:00 进岛 / 17:30 出岛。<b>国庆需提前网购实名票</b>。想更松弛：鸡鸣岛/海驴岛二选一，午后留在小五队发呆。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">17:10<span class="chip"><i data-lucide="sunset" style="width:11px;height:11px"></i>10.5km · 20min</span></div>
+            <h4>那香海钻石沙滩日落<a class="links" href="https://www.amap.com/search?query=那香海" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=那香海 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>风车 + 绵长白沙，沙滩开阔天然分散人流，日落时夕阳洒在海面与风车上；打卡 I LOVE 威海地标。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">18:30<span class="chip"><i data-lucide="car-taxi-front" style="width:11px;height:11px"></i>预约车 25.9km · 52min · 约¥80</span></div>
+            <h4>回市区 · 恩你小木屋米酒店</h4>
+            <p>韩乐坊店：延边米酒 + 香辣鸡翅 + 神奇土豆丝，人均 70，微醺结束最满的一天。</p>
+          </div>
+        </div>
+      </div>
+      <div class="photo-col"><div class="photo-stick multi">
+        <figure class="photo-card">
+          <img src="%%B64_BLUEWAYS%%" alt="布鲁威斯号搁浅巨轮" data-parallax>
+          <figcaption class="mono"><span>BLUEWAYS 06:30</span><span>免费</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="%%B64_HAILVDAO%%" alt="海驴岛海蚀崖与鸥群" data-parallax>
+          <figcaption class="mono"><span>HAILV ISLAND</span><span>船游 50MIN</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="%%B64_JIMINGDAO%%" alt="鸡鸣岛悬崖海草房" data-parallax>
+          <figcaption class="mono"><span>JIMING ISLAND</span><span>悬崖咖啡</span></figcaption>
+        </figure>
+      </div></div>
+    </div>
+
+    <!-- D5 -->
+    <div class="day">
+      <div>
+        <div class="dno">D5</div>
+        <div class="dmeta mono">10.5 周一 · 历史人文日 · 船 + 老洋房 + 市集</div>
+        <h3>甲午风云与英租旧影</h3>
+        <p class="dintro">假期后段人流回落，正好留给历史：第一班船上刘公岛，下午沿着环海路把百年老洋房一栋栋看过去，傍晚在码头市集把刚上岸的海鲜变成晚餐。</p>
+        <div class="tl">
+          <div class="rail-line"></div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">07:30<span class="chip"><i data-lucide="ship" style="width:11px;height:11px"></i>第一时段登船 · ¥122/人含船票</span></div>
+            <h4>刘公岛<a class="links" href="https://www.amap.com/search?query=刘公岛客运中心" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=刘公岛 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>必须提前网约 7:30-9:30 时段（10-15 点码头候船最长 1 小时）。路线：甲午战争博物院 → 北洋海军提督署 → 博览园 → 岛内英租建筑外观（蒸馏所/军官住宅/基督教堂），全程约 4h。</p>
+            <span class="tip"><i data-lucide="wind" style="width:12px;height:12px"></i>大风大雾会停航，备选：岛外退役驱逐舰 ¥39.9 + 里口山田园线</span>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">13:00<span class="chip"><i data-lucide="utensils" style="width:11px;height:11px"></i>午餐 · 人均 ¥60</span></div>
+            <h4>威高广场 · 船歌鱼水饺<a class="links" href="https://www.amap.com/search?query=威高广场" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a></h4>
+            <p>鲅鱼 + 墨鱼双拼水饺，市中心补给站，顺便商场小逛吹空调。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">15:00<span class="chip"><i data-lucide="landmark" style="width:11px;height:11px"></i>3.7km · 20min</span></div>
+            <h4>海源公园 + 四眼楼<a class="links" href="https://www.amap.com/search?query=海源公园" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=海源公园 威海 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>渔船码头与爬山虎长廊；四眼楼（1904 年英海军司令避暑房，环海路 7-1 号）顶层四个圆孔像四只眼睛望着威海湾，现为茶楼可小坐。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">15:30<span class="chip"><i data-lucide="shopping-basket" style="width:11px;height:11px"></i>渔船归港 15:00-17:30</span></div>
+            <h4>合庆码头市集<a class="links" href="https://www.xiaohongshu.com/search_result?keyword=合庆码头 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>刚离海的梭子蟹、虾爬子、八爪鱼堆满码头。备少量现金更好砍价；9.2 参考价：虾爬子 100 元/3 斤、蟹 50-200 元/斤、鲍鱼 10 元/个。热门时段下手要快。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">16:30<span class="chip"><i data-lucide="footprints" style="width:11px;height:11px"></i>步行 1.5km</span></div>
+            <h4>英租老洋房 Walk<a class="links" href="https://www.xiaohongshu.com/search_result?keyword=威海老洋房 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>环海路 5-11 号（威海卫学校/意人别墅/英商别墅/法国商人别墅，均外观）→ 北山路（英国领事馆旧址、华勇营大楼）→ 宽仁院教堂外观。68 处 228 栋老洋房，我们只走最精华的一公里。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">18:00<span class="chip"><i data-lucide="fish" style="width:11px;height:11px"></i>晚餐 · 人均 ¥80</span></div>
+            <h4>北山路海鲜街</h4>
+            <p>威海最具烟火气的海鲜街，老牌店多有自家渔船：把下午的渔获交给店家加工（10-20 元/菜），再加一份海肠捞饭。</p>
+          </div>
+        </div>
+      </div>
+      <div class="photo-col"><div class="photo-stick multi">
+        <figure class="photo-card">
+          <img src="%%B64_SIYANLOU%%" alt="四眼楼英租老洋房" data-parallax>
+          <figcaption class="mono"><span>SIYANLOU 1904</span><span>DAY 5</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="%%B64_HEQING%%" alt="合庆码头渔船归港" data-parallax>
+          <figcaption class="mono"><span>HEQING PIER 15:00</span><span>码头市集</span></figcaption>
+        </figure>
+      </div></div>
+    </div>
+
+    <!-- D6 -->
+    <div class="day">
+      <div>
+        <div class="dno">D6</div>
+        <div class="dmeta mono">10.6 周二 · 返程日 · 早市 + 动车 + 夜驾</div>
+        <h3>用一个早市告别威海</h3>
+        <p class="dintro">最后一天不赶：早市的爆汁灌汤包、韩乐坊的伴手礼、午后从容的动车，夜里到家——把假期最后一天完整留给自己。</p>
+        <div class="tl">
+          <div class="rail-line"></div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">07:00<span class="chip"><i data-lucide="croissant" style="width:11px;height:11px"></i>早餐 · 人均 ¥10</span></div>
+            <h4>古陌早市<a class="links" href="https://www.amap.com/search?query=古陌隧道" target="_blank" rel="noopener"><i data-lucide="navigation" style="width:11px;height:11px"></i></a><a class="links" href="https://www.xiaohongshu.com/search_result?keyword=古陌早市 攻略" target="_blank" rel="noopener"><i data-lucide="book-open" style="width:11px;height:11px"></i></a></h4>
+            <p>6:00-8:30，市区最大早市。北方灌汤包 2.5 元/个爆汁牛肉包 + 2 元咸豆浆，海鲜摊位看本地人的日常。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">10:30<span class="chip"><i data-lucide="shopping-bag" style="width:11px;height:11px"></i>伴手礼</span></div>
+            <h4>韩乐坊采购</h4>
+            <p>荣成无花果干 20-40 元/袋、虾酱、麻辣小海鲜、韩国零食；10:00 先退房寄存行李。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">11:30<span class="chip"><i data-lucide="utensils" style="width:11px;height:11px"></i>午餐 · 人均 ¥35-50</span></div>
+            <h4>贵宾庄炸酱面 / 奇迹炸鸡</h4>
+            <p>甜口招牌炸酱面，或雪花芝士炸鸡收尾，看心情二选一。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">15:13 - 18:51<span class="chip"><i data-lucide="train-front" style="width:11px;height:11px"></i>D2151</span></div>
+            <h4>威海 → 连云港</h4>
+            <p>13:15 打车去威海站（13:30 到，国庆安检预留）；二等约 ¥204/人（参考价）。</p>
+          </div>
+          <div class="stop"><span class="dot"></span>
+            <div class="time mono">19:00<span class="chip"><i data-lucide="car" style="width:11px;height:11px"></i>263km · 约3h</span></div>
+            <h4>P2 取车 → 东台</h4>
+            <p>停车费约 75 元；夜行高速中途休整 1 次，22:00 前到家。</p>
+          </div>
+        </div>
+      </div>
+      <div class="photo-col"><div class="photo-stick">
+        <figure class="photo-card">
+          <img src="%%B64_FOOD%%" alt="早市烟火气" data-parallax>
+          <figcaption class="mono"><span>MORNING MARKET</span><span>DAY 6</span></figcaption>
+        </figure>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- quote -->
+<section class="dark">
+  <div class="wrap">
+    <div class="big-quote">
+      <p>热门城市的小众玩法，<br>不是找没人的地方，<br>而是<span class="em">在对的时间出现在对的地方</span>。</p>
+      <div class="who mono">本行程全部热门点均配置错峰窗口或小众替代</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 food -->
+<section id="food" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">04</span>
+      <h2>美食清单</h2>
+      <div class="sub mono">海鲜 × 韩餐双主线<br>人均为参考价 · 2026-09-02 查询</div>
+    </div>
+    <div class="food-grid">
+      <div class="food-photo">
+        <figure class="photo-card">
+          <img src="%%B64_FOOD%%" alt="脊骨汤锅与鲅鱼水饺" data-parallax>
+          <figcaption class="mono"><span>SEAFOOD × KOREAN</span><span>双主线</span></figcaption>
+        </figure>
+      </div>
+      <div class="food-col">
+        <h4><i data-lucide="fish" style="width:19px;height:19px"></i>海鲜线<span class="rule"></span></h4>
+        <div class="dish"><div class="ic"><i data-lucide="shopping-basket" style="width:17px;height:17px"></i></div>
+          <div><b>合庆码头自购 + 代加工</b><p>15:00-17:30 渔船归港现捞现卖，北山路/海源公园旁餐馆代加工 10-20 元/菜，从船头到餐桌最短链路。</p></div>
+          <div class="pp mono">¥60-120<span>按渔获</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="utensils" style="width:17px;height:17px"></i></div>
+          <div><b>北山路海鲜街</b><p>开海季本地人聚集地，老牌店多有固定供货渔船：杂鱼饼子、海鲜大咖、虾酱乌鱼花。</p></div>
+          <div class="pp mono">¥80<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="cookie" style="width:17px;height:17px"></i></div>
+          <div><b>鲅鱼水饺三选一</b><p>船歌鱼水饺（威高广场，连锁品质）/ 北方饺子王（国际浴场，本地老店）/ 船歌渔港（码头主店，四十年手艺，从船头到餐桌）。</p></div>
+          <div class="pp mono">¥50-60<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="soup" style="width:17px;height:17px"></i></div>
+          <div><b>海肠捞饭</b><p>威海招牌，海肠爽脆、酱汁拌饭，北山路与市区海鲜馆都有；海鲜配姜末醋碟，少配冰饮护肠胃。</p></div>
+          <div class="pp mono">¥38-58<span>份</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="flame" style="width:17px;height:17px"></i></div>
+          <div><b>东城路夜市</b><p>威海焖子、烤生蚝、铁板鱿鱼、老威海炸甩（炸鸡皮/炸鱿鱼），比韩乐坊更本地。</p></div>
+          <div class="pp mono">¥40<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="croissant" style="width:17px;height:17px"></i></div>
+          <div><b>早餐三件套</b><p>古陌早市灌汤包 2.5 元爆汁牛肉包 / 神龟馅饼（牛肉馅饼+南瓜粥）/ 海菜包子。</p></div>
+          <div class="pp mono">¥10-20<span>人均</span></div></div>
+        <h4><i data-lucide="soup" style="width:19px;height:19px"></i>韩餐线（威海离韩国最近，全国最正宗之一）<span class="rule"></span></h4>
+        <div class="dish"><div class="ic"><i data-lucide="soup" style="width:17px;height:17px"></i></div>
+          <div><b>真利味脊骨汤锅</b><p>土豆脊骨汤 + 辛拉面，人均 40 的韩剧深夜食堂，17:30 前到店免等位。</p></div>
+          <div class="pp mono">¥40-50<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="flame" style="width:17px;height:17px"></i></div>
+          <div><b>韩香福烤肉庄园</b><p>本地连锁老网红，烤猪牛肉双拼；也有辣白菜脊骨锅，免费南瓜粥无限续。</p></div>
+          <div class="pp mono">¥70-90<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="beer" style="width:17px;height:17px"></i></div>
+          <div><b>恩你小木屋米酒店</b><p>延边米酒 + 香辣鸡翅 + 神奇土豆丝，微醺氛围感，D4 晚归的最佳收尾。</p></div>
+          <div class="pp mono">¥70<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="drumstick" style="width:17px;height:17px"></i></div>
+          <div><b>奇迹炸鸡 / 贵宾庄炸酱面</b><p>雪花芝士炸鸡 vs 甜口炸酱面，D6 午餐二选一。</p></div>
+          <div class="pp mono">¥35-50<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="moon-star" style="width:17px;height:17px"></i></div>
+          <div><b>韩乐坊夜市小吃</b><p>辣鸡爪年糕锅 40 元小锅、鱼饼年糕串、鸡蛋汉堡、榴莲芝士饼；本家咖啡蜂蜜黄油拿铁收尾。</p></div>
+          <div class="pp mono">¥30-40<span>人均</span></div></div>
+        <div class="dish"><div class="ic"><i data-lucide="shopping-bag" style="width:17px;height:17px"></i></div>
+          <div><b>伴手礼</b><p>荣成无花果干 20-40 元/袋、虾酱、麻辣小海鲜、乳山喜饼、韩国零食（韩乐坊韩货超市）。</p></div>
+          <div class="pp mono">¥100-200<span>按需</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 stay -->
+<section id="stay">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">05</span>
+      <h2>住宿推荐</h2>
+      <div class="sub mono">4 晚连住不挪窝<br>位置优先 · 现在就该订</div>
+    </div>
+    <div class="stay-grid">
+      <div class="stay">
+        <span class="tag">主推 · D2-D5 连住 4 晚</span>
+        <h3>全季酒店（威海站韩乐坊店）</h3>
+        <div class="addr mono"><i data-lucide="map-pin" style="width:13px;height:13px"></i>环翠区海滨中路 90 号 · 威海站 2.8km/9min · 步行 8 分钟到韩乐坊</div>
+        <p>2026 年新开业 5.0 版本：智能客控、机器人服务、免费洗衣。选址是本次行程的最优解——威海站、韩乐坊、悦海公园三点都在步行/起步价半径内，D2 抵达与 D6 返程都极其顺滑，4 天以此为圆心放射状游玩。</p>
+        <div class="row"><b>约 ¥500-700<span style="font-size:12px;font-weight:500">/晚</span></b><span class="mono">国庆参考价 · 上浮后 · 2026-09-02 查询</span></div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="stay">
+          <span class="tag alt">备选 1</span>
+          <h3>威海站韩乐坊不夜城亚朵</h3>
+          <div class="addr mono"><i data-lucide="map-pin" style="width:13px;height:13px"></i>青岛中路 81 号 · 威海站约 2km</div>
+          <p>4 星级高档型，深睡系列床品，同享韩乐坊区位。</p>
+          <div class="row"><b>约 ¥550-750<span style="font-size:12px;font-weight:500">/晚</span></b><span class="mono">参考价</span></div>
+        </div>
+        <div class="stay">
+          <span class="tag alt">备选 2 · 想看海</span>
+          <h3>威海市区幸福门亚朵</h3>
+          <div class="addr mono"><i data-lucide="map-pin" style="width:13px;height:13px"></i>世昌大道 3-2 号 · 近幸福门</div>
+          <p>有海景大床房可选，近幸福门与威海公园，离刘公岛码头更近。</p>
+          <div class="row"><b>约 ¥600-850<span style="font-size:12px;font-weight:500">/晚</span></b><span class="mono">参考价</span></div>
+        </div>
+        <div class="stay">
+          <span class="tag alt">D1 中转 1 晚</span>
+          <h3>连云港站旁 全季/亚朵</h3>
+          <div class="addr mono"><i data-lucide="map-pin" style="width:13px;height:13px"></i>连云港站步行圈</div>
+          <p>只睡一晚，核心是"步行进站"——赶 11:08 的 D2152 零压力。</p>
+          <div class="row"><b>约 ¥350-500<span style="font-size:12px;font-weight:500">/晚</span></b><span class="mono">参考价</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stay-note mono"><i data-lucide="info" style="width:14px;height:14px"></i>国庆威海酒店/民宿较平日上浮 40-80%，海景民宿最高翻倍；建议全部订"可免费取消"房型，价格以预订页实时为准。</div>
+  </div>
+</section>
+
+<!-- 06 dodge -->
+<section id="dodge" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">06</span>
+      <h2>错峰与替代</h2>
+      <div class="sub mono">热门点的人流规律<br>10.2-10.3 峰值 · 10.5 起回落</div>
+    </div>
+    <div class="dodge-rows">
+      <div class="drow head mono"><div>热门点</div><div>人流峰值</div><div>我们的窗口</div><div>小众替代/备案</div></div>
+      <div class="drow"><h4>火炬八街</h4><div>10:00-16:00 排队拍照</div><div class="win">D3 · 16:30 后到达</div><div>清晨 7-8 点几乎无人；或去金沙滩/葡萄滩</div></div>
+      <div class="drow"><h4>国际海水浴场</h4><div>白天全天高位</div><div class="win">D3 · 17:15 只看日落</div><div>白天沙滩时间放在金沙滩（人少一截）</div></div>
+      <div class="drow"><h4>布鲁威斯号</h4><div>10:00 后旅行团涌入</div><div class="win">D4 · 08:10 抵达</div><div>6:30-7:30 粉紫晨光为最佳；黄昏 17:00-18:30 次之</div></div>
+      <div class="drow"><h4>刘公岛</h4><div>10:00-15:00 候船至 1 小时</div><div class="win">D5 · 7:30 第一班船</div><div>停航/没票备案：退役驱逐舰 ¥39.9 + 里口山</div></div>
+      <div class="drow"><h4>那香海</h4><div>白天集中但沙滩开阔</div><div class="win">D4 · 17:10 日落场</div><div>开阔沙滩天然分流；鸡鸣岛/海驴岛可二选一减压</div></div>
+      <div class="drow"><h4>猫头山</h4><div>10:00-16:00</div><div class="win">D3 · 09:45 前离开</div><div>清晨 9 点前或 16 点后；导航"猫头山二号观景台"</div></div>
+      <div class="drow"><h4>海鲜晚餐</h4><div>18:00-20:00 等位 40 分钟+</div><div class="win">17:30 前入座</div><div>或 13:30 后吃午饭错峰；码头自购+代加工绕过等位</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 budget -->
+<section id="budget">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">07</span>
+      <h2>预算明细</h2>
+      <div class="sub mono">2 人总价 · 参考价<br>查询时间 2026-09-02</div>
+    </div>
+    <div class="budget">
+      <div class="bars">
+        <div class="bar-row"><div class="bl"><b>住宿（1+4 晚）</b><span class="num">¥2,800</span></div><div class="track"><div class="fill coral" data-w="1"></div></div></div>
+        <div class="bar-row"><div class="bl"><b>餐饮（6 天 × 2 人）</b><span class="num">¥1,800</span></div><div class="track"><div class="fill" data-w=".643"></div></div></div>
+        <div class="bar-row"><div class="bl"><b>大交通（往返动车 + 油费 + 停车）</b><span class="num">¥1,225</span></div><div class="track"><div class="fill" data-w=".438"></div></div></div>
+        <div class="bar-row"><div class="bl"><b>门票船票（刘公岛/鸡鸣岛/海驴岛/巴士）</b><span class="num">¥796</span></div><div class="track"><div class="fill" data-w=".284"></div></div></div>
+        <div class="bar-row"><div class="bl"><b>当地打车 + 观光巴士</b><span class="num">¥600</span></div><div class="track"><div class="fill" data-w=".214"></div></div></div>
+      </div>
+      <div class="total">
+        <div class="lab mono">2 人合计（约）</div>
+        <div class="big">¥7,200</div>
+        <div class="per">人均 ¥3,600 · 人均/天约 ¥600<br>落在标准档（1000-1500/人/天）下半区<br>弹性项：海景房升级 +¥600-1,600；鸡鸣岛/海驴岛二选一 -¥208</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 risk -->
+<section id="risk" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">08</span>
+      <h2>风险与天气</h2>
+      <div class="sub mono">不确定的事就说不确定<br>每条都有备案</div>
+    </div>
+    <div class="risk-grid">
+      <div class="risk"><div class="ic"><i data-lucide="thermometer-sun" style="width:20px;height:20px"></i></div>
+        <h4>天气与穿衣</h4>
+        <p>10 月初白天 18-22℃、早晚降到 15℃ 左右，海风强劲。洋葱式穿衣 + 防风外套 + 防滑运动鞋 + SPF50 防晒 + 墨镜。出发前 3 天再查一次即时预报。</p></div>
+      <div class="risk"><div class="ic"><i data-lucide="wind" style="width:20px;height:20px"></i></div>
+        <h4>停航风险</h4>
+        <p>刘公岛、海驴岛、鸡鸣岛均受大风大雾影响可能临时停航。每日出发前电话确认；备案：退役驱逐舰（¥39.9）、里口山田园线（观光巴士 4 号线）、威高广场/韩国城室内半日。</p></div>
+      <div class="risk"><div class="ic"><i data-lucide="car-taxi-front" style="width:20px;height:20px"></i></div>
+        <h4>国庆打车难</h4>
+        <p>海边热门点位 10-16 点打车排队是常态。对策：观光巴士联票兜底市区；D4 荣成线去程即约返程车；那香海 18:30 前上车返程。</p></div>
+      <div class="risk"><div class="ic"><i data-lucide="stethoscope" style="width:20px;height:20px"></i></div>
+        <h4>肠胃与饮食</h4>
+        <p>海鲜配姜末醋碟、避免大量冰饮；点"时价"海鲜先问单价；备肠胃药。码头买海鲜可自带小电子秤防缺斤短两。</p></div>
+      <div class="risk"><div class="ic"><i data-lucide="triangle-alert" style="width:20px;height:20px"></i></div>
+        <h4>礁石与赶海安全</h4>
+        <p>猫头山/布鲁威斯礁石青苔湿滑，禁穿拖鞋；严禁攀爬布鲁威斯船体；赶海（葡萄滩/半月湾）只在退潮前后 2 小时，先查潮汐表。</p></div>
+      <div class="risk"><div class="ic"><i data-lucide="ticket" style="width:20px;height:20px"></i></div>
+        <h4>票务不确定性</h4>
+        <p>D2152/D2151 国庆票源紧张，抢不到时的备案：去程 D2148（15:59→19:38）/ D2924（17:47→21:19）；返程 D2923（06:33→10:28）。全程支持候补。</p></div>
+    </div>
+    <div class="phones mono">
+      <span>海驴岛通航 <b>0631-7831288</b></span>
+      <span>鸡鸣岛船班 <b>0631-7866728</b></span>
+      <span>观光巴士 <b>0631-3779199</b></span>
+      <span>铁路客服 <b>12306</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 09 data & checklist -->
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">09</span>
+      <h2>数据来源与行前清单</h2>
+      <div class="sub mono">真实优先于完美<br>每一条数据都有出处</div>
+    </div>
+    <div class="data-grid">
+      <div>
+        <div class="legend">
+          <div><span class="dotc g"></span>官方/一手数据</div>
+          <div><span class="dotc y"></span>检索数据（携程/同程/媒体）</div>
+          <div><span class="dotc w"></span>经验估计（已标注）</div>
+        </div>
+        <div class="src">
+          <b>放假安排</b>：国务院办公厅 2026 年节假日通知（10.1-10.7，10.10 调休）<br>
+          <b>车次时刻</b>：D2152/D2151/D2923 经携程、同程实时查询核对<br>
+          <b>车程里程</b>：高德地图 API 驾车路径规划实测（263km/43.4km/25.9km 等）<br>
+          <b>停车费</b>：连云港交通控股集团政风热线公开口径（P2 15 元/天封顶）<br>
+          <b>票价/营业</b>：携程、同程景区票务页（刘公岛 122/鸡鸣岛 88/海驴岛 120/观光巴士 20/48 元）<br>
+          <b>餐饮人均</b>：本地媒体与真实食客评价聚合，均为参考价<br>
+          <b>查询时间</b>：2026-09-02 · 出行前请按"抢票日历"节点再核实
+        </div>
+      </div>
+      <div>
+        <ul class="checks">
+          <li><span class="box"><i data-lucide="check" style="width:12px;height:12px"></i></span>订威海 4 晚 + 连云港 1 晚酒店（选可免费取消）</li>
+          <li><span class="box"><i data-lucide="check" style="width:12px;height:12px"></i></span>9.18 抢 D2152 去程 + 候补；9.22 抢 D2151 返程 + 候补</li>
+          <li><span class="box"><i data-lucide="check" style="width:12px;height:12px"></i></span>9.25 起约刘公岛（7:30 时段）/鸡鸣岛/海驴岛实名票</li>
+          <li><span class="box"><i data-lucide="check" style="width:12px;height:12px"></i></span>防风外套、防滑鞋、SPF50、墨镜、肠胃药、少量现金</li>
+          <li><span class="box"><i data-lucide="check" style="width:12px;height:12px"></i></span>出发前 3 天查威海即时天气 + 三个岛通航电话存入手机</li>
+          <li><span class="box"><i data-lucide="check" style="width:12px;height:12px"></i></span>10.1 午后出发前给车加满油；10.3 晚约日出专线（自选）</li>
+        </ul>
+      </div>
+    </div>
+    <footer>
+      <div class="fin mono">
+        <span>威海慢游 · 2026 国庆 6 天 5 晚 · 生成于 2026-09-02</span>
+        <span>所有价格 / 营业 / 评分均为查询时刻参考值，请出行前再核实 · 景区政策以官方公众号为准</span>
+        <span>路线示意图为手绘风格示意，非等比例，不构成地图用途</span>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  if(window.lucide){ lucide.createIcons(); }
+
+  var prog = document.getElementById('progFill');
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    if(prog){ prog.style.height = (p*100).toFixed(2) + '%'; }
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if(!window.gsap){ return; }
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  // hero title: split chars
+  var h1 = document.getElementById('heroTitle');
+  if(h1){
+    var text = h1.textContent;
+    h1.textContent = '';
+    for(var i=0;i<text.length;i++){
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = text[i];
+      h1.appendChild(s);
+    }
+    gsap.from('#heroTitle .ch',{yPercent:110,opacity:0,duration:1.1,ease:'expo.out',stagger:.09,delay:.15});
+    gsap.from('.hero .kicker,.hero .eng',{opacity:0,y:14,duration:1,ease:'power2.out',stagger:.12,delay:.5});
+    gsap.from('.hero .meta div',{opacity:0,y:18,duration:.9,ease:'power2.out',stagger:.08,delay:.75});
+  }
+
+  // hero bg slow drift
+  gsap.to('#heroBg',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // section heads reveal
+  gsap.utils.toArray('.sec-head').forEach(function(el){
+    gsap.from(el.children,{opacity:0,y:30,duration:.9,ease:'power3.out',stagger:.08,
+      scrollTrigger:{trigger:el,start:'top 82%'}});
+  });
+
+  // generic reveals: initial state set by JS only (content visible if CDN fails)
+  var revs = gsap.utils.toArray('.tcard,.book,.dish,.stay,.drow,.risk,.checks li,.src,.legend,.mapbox,.total');
+  revs.forEach(function(el){
+    gsap.fromTo(el,{opacity:0,y:26},{opacity:1,y:0,duration:.8,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 90%'}});
+  });
+
+  // day headers
+  gsap.utils.toArray('.day').forEach(function(day){
+    var head = day.querySelectorAll('.dno,.dmeta,h3,.dintro');
+    gsap.fromTo(head,{opacity:0,y:36},{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.08,
+      scrollTrigger:{trigger:day,start:'top 74%'}});
+    var stops = day.querySelectorAll('.stop');
+    gsap.fromTo(stops,{opacity:0,x:-18},{opacity:1,x:0,duration:.7,ease:'power2.out',stagger:.07,
+      scrollTrigger:{trigger:day,start:'top 62%'}});
+    var rail = day.querySelector('.rail-line');
+    if(rail){
+      gsap.to(rail,{scaleY:1,ease:'none',
+        scrollTrigger:{trigger:day.querySelector('.tl'),start:'top 70%',end:'bottom 55%',scrub:true}});
+    }
+  });
+
+  // photo parallax
+  gsap.utils.toArray('[data-parallax]').forEach(function(img){
+    gsap.fromTo(img,{yPercent:-7},{yPercent:7,ease:'none',
+      scrollTrigger:{trigger:img.closest('.photo-card'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  // budget bars
+  gsap.utils.toArray('.bars .fill').forEach(function(f){
+    gsap.fromTo(f,{scaleX:0},{scaleX:parseFloat(f.dataset.w),duration:1.2,ease:'expo.out',
+      scrollTrigger:{trigger:f,start:'top 88%'}});
+  });
+
+  // big quote
+  gsap.fromTo('.big-quote p',{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',
+    scrollTrigger:{trigger:'.big-quote',start:'top 75%'}});
+})();
+</script>
+</body>
+</html>
