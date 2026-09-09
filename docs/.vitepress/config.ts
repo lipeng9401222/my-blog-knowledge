@@ -23,8 +23,7 @@ export default defineConfig({
       { text: 'AI技术', link: '/ai/' },
       { text: 'Python', link: '/python/' },
       { text: '开发环境', items: [{ text: '环境安装', link: '/environment/' }, { text: '实操指南', link: '/实操指南/' }, { text: 'Mac', link: '/mac/' }] },
-      { text: '公考备考', link: '/公考备考/' },
-      { text: '威海行程书', link: '/weihai-trip-2026/', target: '_blank', rel: 'noopener' }
+      { text: '旅游规划', items: [{ text: '威海行程书', link: '/weihai-trip-2026/', target: '_blank', rel: 'noopener' }] }
     ],
 
     // 侧边栏（由 generate-sidebar.js 自动生成，请勿手动修改）
@@ -477,25 +476,6 @@ export default defineConfig({
                         {
                               "text": "Mac 上的 Git 仓库管理指南",
                               "link": "/mac/git-repository-management"
-                        }
-                  ]
-            }
-      ],
-      "/公考备考/": [
-            {
-                  "text": "公考备考",
-                  "items": [
-                        {
-                              "text": "概览",
-                              "link": "/公考备考/"
-                        },
-                        {
-                              "text": "模块专项突破与课程匹配手册（江苏省考 B 类在职备考）",
-                              "link": "/公考备考/模块专项突破与课程匹配手册"
-                        },
-                        {
-                              "text": "江苏省考 B 类一战上岸备考方案（在职）",
-                              "link": "/公考备考/江苏省考B类一战上岸备考方案"
                         }
                   ]
             }

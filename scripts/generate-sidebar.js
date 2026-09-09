@@ -9,7 +9,7 @@ const docsDir = path.join(__dirname, '..', 'docs')
 const IGNORE_DIRS = ['.vitepress', 'public', 'node_modules', '.git', 'tags', 'scripts']
 
 // 临时隐藏的栏目：不生成导航/侧边栏/标签云，但保留源文件，需要恢复时从此处移除即可
-const HIDDEN_DIRS = ['江苏省考备考']
+const HIDDEN_DIRS = ['江苏省考备考', '公考备考']
 
 const DISPLAY_NAMES = {
   javascript: 'JavaScript',
@@ -28,8 +28,7 @@ const DISPLAY_NAMES = {
   applications: 'AI 技术应用',
   'learning-roadmap': 'AI 应用工程师学习路线',
   weekly: '每周学习计划',
-  'scraping-guide': '爬虫指南',
-  '公考备考': '公考备考'
+  'scraping-guide': '爬虫指南'
 }
 
 const TOP_LEVEL_ORDER = ['javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
@@ -408,8 +407,7 @@ function updateConfigFile() {
     `{ text: 'AI技术', link: '/ai/' }`,
     `{ text: 'Python', link: '/python/' }`,
     `{ text: '开发环境', items: [{ text: '环境安装', link: '/environment/' }, { text: '实操指南', link: '/实操指南/' }, { text: 'Mac', link: '/mac/' }] }`,
-    `{ text: '公考备考', link: '/公考备考/' }`,
-    `{ text: '威海行程书', link: '/weihai-trip-2026/', target: '_blank', rel: 'noopener' }`
+    `{ text: '旅游规划', items: [{ text: '威海行程书', link: '/weihai-trip-2026/', target: '_blank', rel: 'noopener' }] }`
   ]
 
   const navRange = findArrayRange(config, 'nav')
