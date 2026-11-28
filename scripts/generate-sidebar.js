@@ -30,7 +30,7 @@ const DISPLAY_NAMES = {
   weekly: '每周学习计划',
   'scraping-guide': '爬虫指南',
   '江苏省考备考': '江苏省考备考',
-  '申论': '申论（A类冲刺七册）'
+  '申论': '申论（A类冲刺八册）'
 }
 
 const TOP_LEVEL_ORDER = ['江苏省考备考', 'javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
