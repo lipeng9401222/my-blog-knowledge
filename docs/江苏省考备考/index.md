@@ -9,21 +9,49 @@ import { withBase } from 'vitepress'
 
 # 江苏省考备考（2026年12月6日 · A类冲刺总门户）
 
-收录 **2027年度江苏省公务员录用考试（2026年12月6日笔试）** 核心冲刺体系：包含独立全屏交互式 **「政治理论与时政常识（8大讲义 + 10套200题在线刷题站）」**、**「申论A类 00～06 七册完整全书（Kiwi方法论 + 7年28题精析 + 六维对策库 + 全题型押题与6篇范文 + 作文百宝箱）」**，以及行测判断推理、资料分析系统笔记。
+收录 **2027年度江苏省公务员录用考试（2026年12月6日笔试）** 核心冲刺体系：包含双子星独立全屏交互式工作台——**「政治理论与时政常识（8大讲义 + 10套200题在线刷题站）」**与**「数量关系 & 判断推理（14大必考题型攻略 + 60道历年真题与押题交互精讲站）」**、**「申论A类 00～06 七册完整全书」**，以及行测核心模块系统笔记。
 
 ---
 
-## 🔥 政治理论与时政常识（独立交互式 HTML 刷题专题站）
+## 🔥 全屏交互式冲刺刷题双工作台（独立沉浸版）
 
-<div style="padding: 20px 24px; border-radius: 14px; border: 1.5px solid rgba(185, 28, 28, 0.3); background: rgba(185, 28, 28, 0.06); margin: 16px 0 24px;">
-  <div style="font-size: 18px; font-weight: 800; margin-bottom: 8px;">🎯 2027江苏省考A类 · 政治理论与时政常识冲刺工作台（全屏交互版）</div>
-  <p style="margin: 0 0 14px; font-size: 14.5px; opacity: 0.9;">
-    完整集成 <strong>2024—2026真题设坑规律</strong>、<strong>2026全年八大模块超详押题背诵讲义（支持一键挖空遮罩默背）</strong> 以及 <strong>10套共200道零重复全真预测卷（支持12分钟倒计时闭卷模考、点选即判对错、逐项精析与错题攻坚本自动归集）</strong>。
-  </p>
-  <a :href="withBase('/zhengzhi-2027/')" target="_blank" rel="noopener" style="display: inline-block; padding: 9px 20px; border-radius: 9px; background: #b91c1c; color: #ffffff !important; font-weight: 700; text-decoration: none; font-size: 14.5px;">
-    🚀 立即打开「政治理论 8大讲义 & 200题交互刷题站」 ↗
-  </a>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 26px;">
+  <div style="padding: 20px 22px; border-radius: 14px; border: 1.5px solid rgba(185, 28, 28, 0.3); background: rgba(185, 28, 28, 0.06); display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <div style="font-size: 17.5px; font-weight: 800; margin-bottom: 8px;">🎯 政治理论与时政常识 · 200题刷题站</div>
+      <p style="margin: 0 0 16px; font-size: 14px; opacity: 0.9; line-height: 1.65;">
+        完整集成 <strong>2024—2026真题设坑规律</strong>、<strong>八大模块押题讲义（支持一键挖空默背）</strong> 及 <strong>10套共200道零重复全真预测卷（限时模考 + 错题本）</strong>。
+      </p>
+    </div>
+    <div>
+      <a :href="withBase('/zhengzhi-2027/')" target="_blank" rel="noopener" style="display: inline-block; padding: 9px 18px; border-radius: 9px; background: #b91c1c; color: #ffffff !important; font-weight: 700; text-decoration: none; font-size: 14px;">
+        🚀 打开「政治理论 200题交互刷题站」 ↗
+      </a>
+    </div>
+  </div>
+
+  <div style="padding: 20px 22px; border-radius: 14px; border: 1.5px solid rgba(15, 118, 110, 0.32); background: rgba(15, 118, 110, 0.06); display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <div style="font-size: 17.5px; font-weight: 800; margin-bottom: 8px;">📐 数量与判断推理 · 必考真题精讲 & 12.6押题站</div>
+      <p style="margin: 0 0 16px; font-size: 14px; opacity: 0.9; line-height: 1.65;">
+        聚焦 <strong>2020—2026苏A数量（数推+易拿分数算）、形式论证、图形推理</strong>：含 <strong>14大必考题型挖空讲义</strong>、<strong>矢量SVG图推原题还原</strong> 与 <strong>60道真题精讲及12.6仿真押题库</strong>。
+      </p>
+    </div>
+    <div>
+      <a :href="withBase('/xingce-2027/')" target="_blank" rel="noopener" style="display: inline-block; padding: 9px 18px; border-radius: 9px; background: #0f766e; color: #ffffff !important; font-weight: 700; text-decoration: none; font-size: 14px;">
+        ⚡ 打开「数量与判断 60题真题精讲站」 ↗
+      </a>
+    </div>
+  </div>
 </div>
+
+---
+
+## 📐 行测冲刺（数量关系 · 形式论证 · 图形推理三册全解）
+
+- **[01｜江苏省考A类2020—2026真题命题规律与12月6日精准预测](/江苏省考备考/数量与判断冲刺/01_江苏省考A类2020-2026真题命题规律与12月6日精准预测)** — 7年题量变局（含政治理论入卷与首配草稿纸效应）、三大板块出题底层逻辑、近五年演进链条与12月6日逐题位精准预测矩阵。
+- **[02｜数量关系高性价比必考题型攻略与真题秒杀精讲](/江苏省考备考/数量与判断冲刺/02_数量关系高性价比必考题型攻略与真题秒杀精讲)** — 拒绝耗时硬骨头！只抓「数字推理四大金刚（保4争5）」+「数学运算五大常考易拿分题型（工程/倍数不定方程/经济/容斥/周期相似几何）」，配齐28道苏A原题一步秒杀拆解。
+- **[03｜判断推理形式论证与图形推理必考攻略及真题精讲](/江苏省考备考/数量与判断冲刺/03_判断推理形式论证与图形推理必考攻略及真题精讲)** — 攻克江苏A卷60%+占比的形式逻辑（假言逆推/无矛盾假设/一拖二列表/平行与评价/前提搭桥）及10题复合化图形推理（双轴45°夹角/一笔画+面/黑白双面翻转时针法/四六面体/纯白视图）真题全解。
 
 ---
 

@@ -16,7 +16,7 @@ export default defineConfig({
     // 导航栏
     nav: [
       { text: '首页', link: '/' },
-      { text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }] },
+      { text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }, { text: '数量与判断真题精讲站', link: '/xingce-2027/', target: '_blank', rel: 'noopener' }] },
       { text: '开发资源', link: '/#dev-resources' },
       { text: '前端技术', items: [{ text: 'JavaScript', link: '/javascript/' }, { text: 'React', link: '/react/' }, { text: 'Vue', link: '/vue/' }] },
       { text: '工程与性能', items: [{ text: '工程化', link: '/engineering/' }, { text: '性能优化', link: '/performance/' }] },
@@ -72,6 +72,24 @@ export default defineConfig({
                                     {
                                           "text": "07｜江苏省考A类十年公文演进与2027高概率公文押题专册",
                                           "link": "/江苏省考备考/申论/07_江苏省考A类十年公文演进与2027高概率公文押题专册"
+                                    }
+                              ]
+                        },
+                        {
+                              "text": "数量与判断冲刺",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "01｜江苏省考A类2020—2026真题命题规律与12月6日精准预测",
+                                          "link": "/江苏省考备考/数量与判断冲刺/01_江苏省考A类2020-2026真题命题规律与12月6日精准预测"
+                                    },
+                                    {
+                                          "text": "02｜数量关系高性价比必考题型攻略与真题秒杀精讲",
+                                          "link": "/江苏省考备考/数量与判断冲刺/02_数量关系高性价比必考题型攻略与真题秒杀精讲"
+                                    },
+                                    {
+                                          "text": "03｜判断推理形式论证与图形推理必考攻略及真题精讲",
+                                          "link": "/江苏省考备考/数量与判断冲刺/03_判断推理形式论证与图形推理必考攻略及真题精讲"
                                     }
                               ]
                         },

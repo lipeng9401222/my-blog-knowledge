@@ -35,7 +35,7 @@ const DISPLAY_NAMES = {
 
 const TOP_LEVEL_ORDER = ['江苏省考备考', 'javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
 const SECTION_ORDER = {
-  '江苏省考备考': ['申论', '判断推理', '资料分析'],
+  '江苏省考备考': ['申论', '数量与判断冲刺', '判断推理', '资料分析'],
   teamwork: ['git'],
   ai: ['skills', 'tools', 'applications', 'learning-roadmap'],
   python: ['scraping-guide']
@@ -403,7 +403,7 @@ function updateConfigFile() {
 
   const navItems = [
     `{ text: '首页', link: '/' }`,
-    `{ text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }] }`,
+    `{ text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }, { text: '数量与判断真题精讲站', link: '/xingce-2027/', target: '_blank', rel: 'noopener' }] }`,
     `{ text: '开发资源', link: '/#dev-resources' }`,
     `{ text: '前端技术', items: [{ text: 'JavaScript', link: '/javascript/' }, { text: 'React', link: '/react/' }, { text: 'Vue', link: '/vue/' }] }`,
     `{ text: '工程与性能', items: [{ text: '工程化', link: '/engineering/' }, { text: '性能优化', link: '/performance/' }] }`,
