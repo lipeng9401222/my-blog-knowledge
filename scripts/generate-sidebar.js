@@ -9,7 +9,7 @@ const docsDir = path.join(__dirname, '..', 'docs')
 const IGNORE_DIRS = ['.vitepress', 'public', 'node_modules', '.git', 'tags', 'scripts']
 
 // 临时隐藏的栏目：不生成导航/侧边栏/标签云，但保留源文件，需要恢复时从此处移除即可
-const HIDDEN_DIRS = ['江苏省考备考', '公考备考']
+const HIDDEN_DIRS = ['公考备考']
 
 const DISPLAY_NAMES = {
   javascript: 'JavaScript',
@@ -28,11 +28,14 @@ const DISPLAY_NAMES = {
   applications: 'AI 技术应用',
   'learning-roadmap': 'AI 应用工程师学习路线',
   weekly: '每周学习计划',
-  'scraping-guide': '爬虫指南'
+  'scraping-guide': '爬虫指南',
+  '江苏省考备考': '江苏省考备考',
+  '申论': '申论（A类冲刺七册）'
 }
 
-const TOP_LEVEL_ORDER = ['javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
+const TOP_LEVEL_ORDER = ['江苏省考备考', 'javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
 const SECTION_ORDER = {
+  '江苏省考备考': ['申论', '判断推理', '资料分析'],
   teamwork: ['git'],
   ai: ['skills', 'tools', 'applications', 'learning-roadmap'],
   python: ['scraping-guide']
@@ -209,7 +212,7 @@ function buildSidebarItems(directory, segments, rootCategory) {
     })
   }
 
-  fileItems.sort((a, b) => b.date.localeCompare(a.date))
+  fileItems.sort((a, b) => b.date.localeCompare(a.date) || a.link.localeCompare(b.link, 'zh-CN'))
 
   const sortedGroups = groupItems
     .sort((a, b) => compareByOrder(a.name, b.name, rootCategory))
@@ -400,6 +403,7 @@ function updateConfigFile() {
 
   const navItems = [
     `{ text: '首页', link: '/' }`,
+    `{ text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }] }`,
     `{ text: '开发资源', link: '/#dev-resources' }`,
     `{ text: '前端技术', items: [{ text: 'JavaScript', link: '/javascript/' }, { text: 'React', link: '/react/' }, { text: 'Vue', link: '/vue/' }] }`,
     `{ text: '工程与性能', items: [{ text: '工程化', link: '/engineering/' }, { text: '性能优化', link: '/performance/' }] }`,

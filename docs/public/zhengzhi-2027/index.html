@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027江苏省考A类 · 政治理论与时政常识冲刺刷题站（含8大讲义 & 200题模考）</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-alt: #f2efe8;
+      --ink: #1c2430;
+      --ink-soft: #4b5563;
+      --ink-muted: #788292;
+      --brand: #b91c1c;
+      --brand-soft: rgba(185, 28, 28, 0.09);
+      --brand-border: rgba(185, 28, 28, 0.25);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.1);
+      --ok: #0f766e;
+      --ok-soft: rgba(15, 118, 110, 0.11);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.1);
+      --line: #e5e0d5;
+      --shadow: 0 8px 28px rgba(28, 36, 48, 0.06);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f1520;
+      --surface: #182130;
+      --surface-alt: #212d40;
+      --ink: #ecf0f6;
+      --ink-soft: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --brand: #f87171;
+      --brand-soft: rgba(248, 113, 113, 0.14);
+      --brand-border: rgba(248, 113, 113, 0.35);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.13);
+      --ok: #2dd4bf;
+      --ok-soft: rgba(45, 212, 191, 0.14);
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.15);
+      --line: #2b394f;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+      font-size: 15.5px;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .seal {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .seal { color: #111827; }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .countdown-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+    }
+    html[data-theme="dark"] .tab-btn.active { color: #0f172a; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .ghost-btn:hover { border-color: var(--brand); color: var(--brand); }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--brand); margin-top: 4px; }
+    .stat-sub { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Two-column layout with sticky sidebar */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .split-layout { grid-template-columns: 1fr; }
+      .side-panel { position: static !important; max-height: none !important; }
+    }
+    .side-panel {
+      position: sticky;
+      top: var(--header-offset, 84px);
+      max-height: calc(100vh - var(--header-offset, 84px) - 20px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .side-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .toc-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      text-decoration: none;
+      cursor: pointer;
+      line-height: 1.45;
+      margin-bottom: 3px;
+    }
+    .toc-link:hover, .toc-link.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .toc-link.sub { padding-left: 22px; font-size: 12.8px; }
+
+    /* Content Card & Markdown Typography */
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3.5vw, 38px);
+      box-shadow: var(--shadow);
+    }
+    .md-h1 { font-size: clamp(22px, 2.6vw, 29px); font-weight: 900; margin-bottom: 18px; line-height: 1.35; color: var(--ink); }
+    .md-h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 30px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--brand-border);
+      color: var(--ink);
+    }
+    .md-h3 { font-size: 17px; font-weight: 800; margin: 22px 0 10px; color: var(--brand); }
+    .md-h4 { font-size: 15.5px; font-weight: 700; margin: 16px 0 8px; color: var(--ink); }
+    .md-p { margin-bottom: 12px; color: var(--ink-soft); }
+    .md-hr { border: none; border-top: 1px dashed var(--line); margin: 24px 0; }
+    .md-list { list-style: none; margin: 8px 0 16px; }
+    .md-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+    }
+    .md-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      color: var(--brand);
+      font-weight: 900;
+    }
+    .md-list li.sub-li { margin-left: 18px; font-size: 14.8px; }
+    .md-list li.sub-li::before { content: "◦"; color: var(--gold); }
+
+    strong.kw { color: var(--ink); font-weight: 700; }
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      color: var(--brand);
+    }
+    .app-jump {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--brand);
+    }
+    .app-jump:hover { opacity: 0.8; }
+
+    /* Cloze Memorization Mode (挖空背诵模式) */
+    body.cloze-mode .lecture-content strong.kw {
+      background: var(--surface-alt);
+      color: transparent;
+      border-bottom: 2px solid var(--brand);
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s, background 0.15s;
+    }
+    body.cloze-mode .lecture-content strong.kw.revealed,
+    body.cloze-mode .lecture-content strong.kw:hover {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    /* Callouts & Flowcharts & Tables */
+    .callout {
+      border-radius: 11px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--brand);
+      background: var(--brand-soft);
+    }
+    .callout-tip { border-left-color: var(--ok); background: var(--ok-soft); }
+    .callout-warning, .callout-caution { border-left-color: var(--gold); background: var(--gold-soft); }
+    .callout-title { font-weight: 800; font-size: 14px; margin-bottom: 5px; color: var(--ink); }
+    .callout-body p { margin-bottom: 5px; font-size: 14.5px; color: var(--ink-soft); }
+    .callout-body p:last-child { margin-bottom: 0; }
+    .md-quote {
+      border-left: 3px solid var(--line);
+      padding: 8px 14px;
+      margin: 12px 0;
+      background: var(--surface-alt);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .flow-cards {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 16px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+    }
+    .flow-node {
+      flex: 1 1 180px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .flow-num {
+      background: var(--brand);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .flow-arrow { color: var(--brand); font-weight: 900; }
+
+    .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--line); }
+    .md-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .md-table th {
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .md-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+    .md-table tr:last-child td { border-bottom: none; }
+
+    /* Lecture Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .toggle-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .toggle-btn.on { background: var(--brand); color: #fff; }
+    html[data-theme="dark"] .toggle-btn.on { color: #0f172a; }
+
+    /* Exam Engine */
+    .paper-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.16s;
+      color: var(--ink);
+    }
+    .paper-item:hover { border-color: var(--brand); }
+    .paper-item.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+    }
+    .paper-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .paper-item-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .exam-bar {
+      position: sticky;
+      top: calc(var(--header-offset, 84px) - 8px);
+      z-index: 60;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .timer-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--brand);
+      padding: 4px 12px;
+      background: var(--brand-soft);
+      border-radius: 8px;
+    }
+    .q-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.done { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+    .q-dot.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .q-dot.err { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .q-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+    }
+    .q-badge.pol { background: var(--brand-soft); color: var(--brand); }
+    .star-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .star-btn.starred { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+
+    .q-stem { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 12px; line-height: 1.65; }
+    .q-stmts {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+    .q-stmts div { margin-bottom: 6px; }
+    .q-stmts div:last-child { margin-bottom: 0; }
+
+    .opt-list { display: grid; gap: 9px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .opt-btn:hover { border-color: var(--brand); }
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .opt-btn.selected { border-color: var(--brand); background: var(--brand-soft); }
+    .opt-btn.selected .opt-key { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-soft); }
+    .opt-btn.wrong .opt-key { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--ok);
+      display: none;
+    }
+    .explain-box.open { display: block; }
+    .explain-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+    .ans-tag { color: var(--ok); }
+    .user-tag.bad { color: var(--err); }
+    .meta-row { font-size: 14px; margin-bottom: 8px; color: var(--ink-soft); }
+    .trap-row {
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <span class="seal">苏A决战</span>
+        <div>
+          <div class="brand-title">2027江苏省考 · 政治理论与时政刷题站</div>
+        </div>
+        <span class="countdown-pill" id="countdownPill">距离12月6日开考</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview">🧭 冲刺总览 & 矩阵</button>
+        <button class="tab-btn" data-tab="trends">🔍 真题规律 & 秒杀</button>
+        <button class="tab-btn" data-tab="lecture">📖 八大模块押题讲义</button>
+        <button class="tab-btn" data-tab="exam">✍️ 10套全真模考 (200题)</button>
+      </nav>
+
+      <div class="header-actions">
+        <a class="ghost-btn" id="shenlunLink" href="../江苏省考备考/">📚 申论A类七册全书</a>
+        <button class="ghost-btn" id="themeToggle" type="button">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="stats-strip" id="globalStats"></div>
+      <div class="doc-card" id="overviewContent"></div>
+    </section>
+
+    <!-- TAB 2: TRENDS -->
+    <section class="view" id="view-trends">
+      <div class="split-layout">
+        <aside class="side-panel">
+          <div class="side-title">章节快速定位</div>
+          <div id="trendsToc"></div>
+        </aside>
+        <div class="doc-card" id="trendsContent"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LECTURE -->
+    <section class="view" id="view-lecture">
+      <div class="toolbar">
+        <input type="search" id="lectureSearch" class="search-input" placeholder="🔍 搜索讲义考点（如：五中全会、四个新、新质生产力、治安管理处罚法、马原…）" />
+        <button type="button" class="toggle-btn" id="clozeToggle">🙈 开启挖空默背模式（遮挡重点词）</button>
+      </div>
+      <div class="split-layout">
+        <aside class="side-panel">
+          <div class="side-title">八大核心押题模块</div>
+          <div id="lectureToc"></div>
+        </aside>
+        <div class="lecture-content" id="lectureContent"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 200-QUESTION EXAM -->
+    <section class="view" id="view-exam">
+      <div class="split-layout">
+        <aside class="side-panel">
+          <div class="side-title">选择预测卷 / 错题本</div>
+          <div id="paperSelector"></div>
+        </aside>
+        <div>
+          <div class="exam-bar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong id="curPaperTitle" style="font-size:15px;"></strong>
+              <span class="timer-box" id="timerDisplay">12:00</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ghost-btn" id="modeSwitchBtn">⚡ 当前：刷题背诵模式</button>
+              <button type="button" class="toggle-btn" id="submitPaperBtn" style="display:none;">✅ 交卷判分</button>
+              <button type="button" class="ghost-btn" id="toggleAllExpBtn">👁️ 展开全部解析</button>
+              <button type="button" class="ghost-btn" id="resetPaperBtn">🔄 重置本卷</button>
+            </div>
+          </div>
+          <div class="q-grid" id="questionGrid"></div>
+          <div id="scoreBanner"></div>
+          <div id="questionsContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.__ZHENGZHI_2027_DATA__;
+      if (!DATA) return;
+
+      // Resolve VitePress base path automatically for local dev & GitHub Pages
+      const basePrefix = window.location.pathname.includes('/my-blog-knowledge/')
+        ? '/my-blog-knowledge'
+        : '';
+      document.getElementById('shenlunLink').href = basePrefix + '/江苏省考备考/';
+
+      // Countdown to 2026-12-06
+      const diffMs = new Date(DATA.examDate).getTime() - Date.now();
+      const diffDays = Math.max(0, Math.ceil(diffMs / 86400000));
+      document.getElementById('countdownPill').textContent =
+        diffDays > 0 ? `距12月6日笔试仅剩 ${diffDays} 天` : '12月6日决战金榜题名！';
+
+      // Persistent State
+      const STORAGE_KEY = 'js2027_zhengzhi_sprint_v1';
+      let state = {
+        theme: 'light',
+        examMode: 'study', // 'study' (instant) or 'mock' (timed submit)
+        currentPaper: 1,   // 1..10, or 'wrong', or 'star'
+        activeModule: 'all',
+        answers: {},       // { '1-1': 'B' }
+        submitted: {},     // { '1': true }
+        stars: {}          // { '1-1': true }
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        state = Object.assign(state, saved);
+      } catch (_) {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      // Theme
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeToggle').textContent =
+          state.theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
+      }
+      applyTheme();
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      // Tab Switching
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.view').forEach(v => {
+          v.classList.toggle('active', v.id === 'view-' + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tabName === 'overview') renderGlobalStats();
+        if (tabName === 'exam') renderExamView();
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Delegate in-app jump links from Overview 00 + hash fallback
+      document.addEventListener('click', e => {
+        const targetEl = e.target && e.target.nodeType === 1 ? e.target : (e.target ? e.target.parentElement : null);
+        const jump = targetEl && targetEl.closest ? targetEl.closest('.app-jump') : null;
+        if (jump) {
+          e.preventDefault();
+          e.stopPropagation();
+          const t = jump.getAttribute('data-jump-tab');
+          const p = jump.getAttribute('data-jump-paper');
+          if (p) {
+            state.currentPaper = parseInt(p, 10);
+            saveState();
+          }
+          if (t) switchTab(t);
+          return;
+        }
+        // Cloze click-to-reveal
+        if (document.body.classList.contains('cloze-mode') && targetEl && targetEl.closest) {
+          const kw = targetEl.closest('.lecture-content strong.kw');
+          if (kw) kw.classList.toggle('revealed');
+        }
+      }, true);
+
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash;
+        if (h === '#tab-trends') switchTab('trends');
+        else if (h === '#tab-lecture') switchTab('lecture');
+        else if (h === '#tab-exam') switchTab('exam');
+      });
+
+      // Dynamic sticky offset measurement so header never overlaps sidebars regardless of wrapping
+      const headerEl = document.querySelector('.header');
+      function syncHeaderOffset() {
+        if (!headerEl) return;
+        document.documentElement.style.setProperty('--header-offset', (headerEl.offsetHeight + 18) + 'px');
+      }
+      syncHeaderOffset();
+      window.addEventListener('resize', syncHeaderOffset);
+      if (window.ResizeObserver && headerEl) {
+        new ResizeObserver(syncHeaderOffset).observe(headerEl);
+      }
+
+      // Render Overview & Trends
+      document.getElementById('overviewContent').innerHTML = DATA.overview.html;
+      document.getElementById('trendsContent').innerHTML = DATA.trends.html;
+      document.getElementById('trendsToc').innerHTML = DATA.trends.toc
+        .map(item => `<a class="toc-link ${item.level === 3 ? 'sub' : ''}" href="#${item.id}">${item.title}</a>`)
+        .join('');
+
+      // Bind direct click listeners on every rendered .app-jump link
+      document.querySelectorAll('.app-jump').forEach(a => {
+        a.addEventListener('click', ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const href = a.getAttribute('href') || '';
+          const tab = a.getAttribute('data-jump-tab') || href.replace(/^#tab-/, '');
+          const paper = a.getAttribute('data-jump-paper');
+          if (paper) {
+            state.currentPaper = parseInt(paper, 10);
+            saveState();
+          }
+          if (tab) switchTab(tab);
+        });
+      });
+
+      function computeTotals() {
+        let answered = 0, correct = 0, wrong = 0, starred = 0;
+        DATA.papers.forEach(p => {
+          p.questions.forEach(q => {
+            const qid = `${p.paperNo}-${q.num}`;
+            if (state.stars[qid]) starred++;
+            const ans = state.answers[qid];
+            if (ans) {
+              answered++;
+              if (ans === q.answer) correct++;
+              else wrong++;
+            }
+          });
+        });
+        return { answered, correct, wrong, starred };
+      }
+
+      function renderGlobalStats() {
+        const { answered, correct, wrong, starred } = computeTotals();
+        const rate = answered ? Math.round((correct / answered) * 100) + '%' : '待开刷';
+        document.getElementById('globalStats').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">核心押题讲义</div>
+            <div class="stat-val">8 大模块</div>
+            <div class="stat-sub">覆盖五中全会·26江苏团·新法科技</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">全真预测题库进度</div>
+            <div class="stat-val">${answered} / 200 题</div>
+            <div class="stat-sub">10套零重复（每套10政理+10常识）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">当前累计正确率</div>
+            <div class="stat-val">${rate}</div>
+            <div class="stat-sub">答对 ${correct} 题 ｜ 错题本 ${wrong} 题</div>
+          </div>
+          <div class="stat-card" style="cursor:pointer;" id="quickStartExamCard">
+            <div class="stat-label">快捷操作（星标 ${starred} 题）</div>
+            <div class="stat-val">立即刷题 →</div>
+            <div class="stat-sub">点击进入第 ${typeof state.currentPaper === 'number' ? state.currentPaper : 1} 套全真预测卷</div>
+          </div>
+        `;
+        document.getElementById('quickStartExamCard').onclick = () => switchTab('exam');
+      }
+      renderGlobalStats();
+
+      // Render Lecture (02) with Module Filter, Search & Cloze Mode
+      function renderLecture(filterText = '') {
+        const kw = filterText.trim().toLowerCase();
+        const tocButtons = [
+          `<button type="button" class="toc-link ${state.activeModule === 'all' ? 'active' : ''}" data-mod="all">📚 全部八大模块全景浏览</button>`
+        ];
+        DATA.lecture.modules.forEach(m => {
+          tocButtons.push(
+            `<button type="button" class="toc-link ${state.activeModule === m.id ? 'active' : ''}" data-mod="${m.id}">模块${m.num}｜${m.shortTitle}</button>`
+          );
+        });
+        document.getElementById('lectureToc').innerHTML = tocButtons.join('');
+
+        document.querySelectorAll('#lectureToc [data-mod]').forEach(btn => {
+          btn.onclick = () => {
+            state.activeModule = btn.dataset.mod;
+            saveState();
+            renderLecture(document.getElementById('lectureSearch').value);
+          };
+        });
+
+        let blocks = [];
+        if (state.activeModule === 'all' && !kw) {
+          blocks.push(`<div class="doc-card" style="margin-bottom:18px;">${DATA.lecture.introHtml}</div>`);
+        }
+        DATA.lecture.modules.forEach(m => {
+          if (state.activeModule !== 'all' && state.activeModule !== m.id) return;
+          if (kw && !m.title.toLowerCase().includes(kw) && !m.html.toLowerCase().includes(kw)) return;
+          blocks.push(`
+            <article class="doc-card" id="${m.id}" style="margin-bottom:18px;">
+              <h2 class="md-h2" style="margin-top:0;">${m.title}</h2>
+              ${m.html}
+            </article>
+          `);
+        });
+        document.getElementById('lectureContent').innerHTML =
+          blocks.length ? blocks.join('') : '<div class="doc-card"><p>未找到匹配该关键词的考点模块，请尝试更换搜索词。</p></div>';
+      }
+      renderLecture();
+
+      document.getElementById('lectureSearch').addEventListener('input', e => {
+        renderLecture(e.target.value);
+      });
+      document.getElementById('clozeToggle').addEventListener('click', e => {
+        const isCloze = document.body.classList.toggle('cloze-mode');
+        e.currentTarget.classList.toggle('on', isCloze);
+        e.currentTarget.textContent = isCloze
+          ? '👁️ 退出挖空模式（点击黑块可偷看）'
+          : '🙈 开启挖空默背模式（遮挡重点词）';
+      });
+
+      // 200-Question Interactive Exam Engine
+      let timerInterval = null;
+      let remainingSec = 720; // 12 mins per paper
+
+      function resetTimer() {
+        clearInterval(timerInterval);
+        remainingSec = 720;
+        updateTimerText();
+        if (state.examMode === 'mock' && typeof state.currentPaper === 'number' && !state.submitted[state.currentPaper]) {
+          timerInterval = setInterval(() => {
+            if (remainingSec > 0) {
+              remainingSec--;
+              updateTimerText();
+            } else {
+              clearInterval(timerInterval);
+            }
+          }, 1000);
+        }
+      }
+      function updateTimerText() {
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+        const s = String(remainingSec % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+      }
+
+      function getCurrentQuestionList() {
+        if (state.currentPaper === 'wrong') {
+          const list = [];
+          DATA.papers.forEach(p => {
+            p.questions.forEach(q => {
+              const qid = `${p.paperNo}-${q.num}`;
+              if (state.answers[qid] && state.answers[qid] !== q.answer) {
+                list.push({ paperNo: p.paperNo, paperTitle: `卷${p.paperNo}`, q });
+              }
+            });
+          });
+          return { title: `📕 错题攻坚本（共 ${list.length} 题）`, items: list, isSpecial: true };
+        }
+        if (state.currentPaper === 'star') {
+          const list = [];
+          DATA.papers.forEach(p => {
+            p.questions.forEach(q => {
+              const qid = `${p.paperNo}-${q.num}`;
+              if (state.stars[qid]) {
+                list.push({ paperNo: p.paperNo, paperTitle: `卷${p.paperNo}`, q });
+              }
+            });
+          });
+          return { title: `⭐ 重点收藏夹（共 ${list.length} 题）`, items: list, isSpecial: true };
+        }
+        const paper = DATA.papers.find(p => p.paperNo === state.currentPaper) || DATA.papers[0];
+        return {
+          title: paper.title,
+          items: paper.questions.map(q => ({ paperNo: paper.paperNo, paperTitle: `卷${paper.paperNo}`, q })),
+          isSpecial: false
+        };
+      }
+
+      function renderPaperSidebar() {
+        const { wrong, starred } = computeTotals();
+        const specialBtns = `
+          <button type="button" class="paper-item ${state.currentPaper === 'wrong' ? 'active' : ''}" data-paper="wrong">
+            <div class="paper-item-top"><span>📕 错题攻坚本</span><span>${wrong} 题</span></div>
+            <div class="paper-item-sub">自动归集所有做错题目精准二刷</div>
+          </button>
+          <button type="button" class="paper-item ${state.currentPaper === 'star' ? 'active' : ''}" data-paper="star">
+            <div class="paper-item-top"><span>⭐ 重点收藏夹</span><span>${starred} 题</span></div>
+            <div class="paper-item-sub">考前夜必看高频易混压轴题</div>
+          </button>
+          <hr class="md-hr" style="margin:10px 0;" />
+        `;
+        const pBtns = DATA.papers.map(p => {
+          let done = 0, right = 0;
+          p.questions.forEach(q => {
+            const a = state.answers[`${p.paperNo}-${q.num}`];
+            if (a) { done++; if (a === q.answer) right++; }
+          });
+          const status = done === 0 ? '未做' : `${done}/20 (对${right})`;
+          const shortSub = p.title.split('｜')[1] || '';
+          return `
+            <button type="button" class="paper-item ${state.currentPaper === p.paperNo ? 'active' : ''}" data-paper="${p.paperNo}">
+              <div class="paper-item-top"><span>预测卷（${p.paperNo}）</span><span>${status}</span></div>
+              <div class="paper-item-sub">${shortSub}</div>
+            </button>
+          `;
+        }).join('');
+        document.getElementById('paperSelector').innerHTML = specialBtns + pBtns;
+
+        document.querySelectorAll('#paperSelector [data-paper]').forEach(btn => {
+          btn.onclick = () => {
+            const val = btn.dataset.paper;
+            state.currentPaper = (val === 'wrong' || val === 'star') ? val : parseInt(val, 10);
+            saveState();
+            resetTimer();
+            renderExamView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+        });
+      }
+
+      let forceShowAllExp = false;
+
+      function renderExamView() {
+        renderPaperSidebar();
+        const cur = getCurrentQuestionList();
+        document.getElementById('curPaperTitle').textContent = cur.title;
+
+        const isMockActive = state.examMode === 'mock' && !cur.isSpecial && !state.submitted[state.currentPaper];
+        document.getElementById('modeSwitchBtn').textContent =
+          state.examMode === 'mock' ? '⏱️ 当前：12分钟闭卷模考' : '⚡ 当前：刷题背诵模式';
+        document.getElementById('submitPaperBtn').style.display = isMockActive ? 'inline-flex' : 'none';
+
+        // Score banner when submitted or all 20 answered
+        let bannerHtml = '';
+        if (!cur.isSpecial) {
+          let done = 0, polRight = 0, csRight = 0;
+          cur.items.forEach(({ paperNo, q }) => {
+            const a = state.answers[`${paperNo}-${q.num}`];
+            if (a) {
+              done++;
+              if (a === q.answer) {
+                if (q.num <= 10) polRight++; else csRight++;
+              }
+            }
+          });
+          if (state.submitted[state.currentPaper] || (state.examMode === 'study' && done === 20)) {
+            const totalRight = polRight + csRight;
+            bannerHtml = `
+              <div class="callout callout-tip" style="margin-bottom:18px;">
+                <div class="callout-title">🎯 本卷测评报告：共答对 ${totalRight} / 20 题（正确率 ${Math.round(totalRight * 5)}%）</div>
+                <div class="callout-body"><p>其中：<strong>政治理论 ${polRight} / 10 题</strong> ｜ <strong>时政常识 ${csRight} / 10 题</strong>。错题已自动同步至左侧「错题攻坚本」！</p></div>
+              </div>
+            `;
+          }
+        }
+        document.getElementById('scoreBanner').innerHTML = bannerHtml;
+
+        // Navigator dots
+        document.getElementById('questionGrid').innerHTML = cur.items.map(({ paperNo, q }, idx) => {
+          const qid = `${paperNo}-${q.num}`;
+          const userAns = state.answers[qid];
+          let cls = 'q-dot';
+          if (userAns) {
+            if (isMockActive) cls += ' done';
+            else cls += userAns === q.answer ? ' ok' : ' err';
+          }
+          return `<button type="button" class="${cls}" data-scroll-q="qcard-${qid}">${cur.isSpecial ? idx + 1 : q.num}</button>`;
+        }).join('');
+
+        document.querySelectorAll('[data-scroll-q]').forEach(btn => {
+          btn.onclick = () => {
+            const el = document.getElementById(btn.dataset.scrollQ);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          };
+        });
+
+        if (cur.items.length === 0) {
+          document.getElementById('questionsContainer').innerHTML =
+            `<div class="doc-card"><p>当前列表暂无题目！去预测卷做题或点击题目标题右侧「☆ 收藏」即可加入此处。</p></div>`;
+          return;
+        }
+
+        // Question cards
+        document.getElementById('questionsContainer').innerHTML = cur.items.map(({ paperNo, paperTitle, q }) => {
+          const qid = `${paperNo}-${q.num}`;
+          const userAns = state.answers[qid];
+          const isStar = !!state.stars[qid];
+          const reveal = forceShowAllExp || (!isMockActive && !!userAns);
+
+          const stmtsBlock = q.statementsHtml.length
+            ? `<div class="q-stmts">${q.statementsHtml.map(s => `<div>${s}</div>`).join('')}</div>`
+            : '';
+
+          const optsBlock = q.options.map(o => {
+            let cls = 'opt-btn';
+            if (isMockActive) {
+              if (userAns === o.key) cls += ' selected';
+            } else if (reveal) {
+              if (o.key === q.answer) cls += ' correct';
+              else if (userAns === o.key && userAns !== q.answer) cls += ' wrong';
+            }
+            return `
+              <button type="button" class="${cls}" data-qid="${qid}" data-opt="${o.key}">
+                <span class="opt-key">${o.key}</span>
+                <span>${o.html}</span>
+              </button>
+            `;
+          }).join('');
+
+          const userStatusHtml = userAns
+            ? `<span class="user-tag ${userAns === q.answer ? 'ans-tag' : 'bad'}">你的作答：${userAns}（${userAns === q.answer ? '回答正确 ✓' : '回答错误 ✗'}）</span>`
+            : `<span class="user-tag">尚未作答</span>`;
+
+          return `
+            <article class="q-card" id="qcard-${qid}">
+              <div class="q-meta">
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <span class="q-badge ${q.num <= 10 ? 'pol' : ''}">${cur.isSpecial ? paperTitle + ' · ' : ''}第 ${q.num} 题 · ${q.section}</span>
+                </div>
+                <button type="button" class="star-btn ${isStar ? 'starred' : ''}" data-star="${qid}">
+                  ${isStar ? '★ 已收藏' : '☆ 收藏'}
+                </button>
+              </div>
+              <div class="q-stem">${q.num}. ${q.stemHtml}</div>
+              ${stmtsBlock}
+              <div class="opt-list">${optsBlock}</div>
+              <div class="explain-box ${reveal ? 'open' : ''}">
+                <div class="explain-head">
+                  <span class="ans-tag">【正确答案】${q.answer}</span>
+                  ${userStatusHtml}
+                </div>
+                ${q.point ? `<div class="meta-row"><strong>🎯 考点定位：</strong>${q.point}</div>` : ''}
+                ${q.trap ? `<div class="trap-row"><strong>⚠️ 命题陷阱点拨：</strong>${q.trap}</div>` : ''}
+                <div class="explain-detail">${q.analysisHtml}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Option click handlers
+        document.querySelectorAll('.opt-btn[data-qid]').forEach(btn => {
+          btn.onclick = () => {
+            const qid = btn.dataset.qid;
+            state.answers[qid] = btn.dataset.opt;
+            saveState();
+            renderExamView();
+          };
+        });
+
+        // Star handlers
+        document.querySelectorAll('.star-btn[data-star]').forEach(btn => {
+          btn.onclick = () => {
+            const qid = btn.dataset.star;
+            if (state.stars[qid]) delete state.stars[qid];
+            else state.stars[qid] = true;
+            saveState();
+            renderExamView();
+          };
+        });
+      }
+
+      document.getElementById('modeSwitchBtn').onclick = () => {
+        state.examMode = state.examMode === 'study' ? 'mock' : 'study';
+        forceShowAllExp = false;
+        saveState();
+        resetTimer();
+        renderExamView();
+      };
+
+      document.getElementById('submitPaperBtn').onclick = () => {
+        if (typeof state.currentPaper === 'number') {
+          state.submitted[state.currentPaper] = true;
+          clearInterval(timerInterval);
+          saveState();
+          renderExamView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      document.getElementById('toggleAllExpBtn').onclick = e => {
+        forceShowAllExp = !forceShowAllExp;
+        e.currentTarget.textContent = forceShowAllExp ? '🙈 收起未答解析' : '👁️ 展开全部解析';
+        renderExamView();
+      };
+
+      document.getElementById('resetPaperBtn').onclick = () => {
+        if (typeof state.currentPaper !== 'number') return;
+        const pNo = state.currentPaper;
+        for (let i = 1; i <= 20; i++) delete state.answers[`${pNo}-${i}`];
+        delete state.submitted[pNo];
+        forceShowAllExp = false;
+        saveState();
+        resetTimer();
+        renderExamView();
+      };
+
+      resetTimer();
+    })();
+  </script>
+</body>
+</html>

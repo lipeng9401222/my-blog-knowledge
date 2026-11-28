@@ -16,6 +16,7 @@ export default defineConfig({
     // 导航栏
     nav: [
       { text: '首页', link: '/' },
+      { text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }] },
       { text: '开发资源', link: '/#dev-resources' },
       { text: '前端技术', items: [{ text: 'JavaScript', link: '/javascript/' }, { text: 'React', link: '/react/' }, { text: 'Vue', link: '/vue/' }] },
       { text: '工程与性能', items: [{ text: '工程化', link: '/engineering/' }, { text: '性能优化', link: '/performance/' }] },
@@ -28,6 +29,213 @@ export default defineConfig({
 
     // 侧边栏（由 generate-sidebar.js 自动生成，请勿手动修改）
     sidebar: {
+      "/江苏省考备考/": [
+            {
+                  "text": "江苏省考备考",
+                  "items": [
+                        {
+                              "text": "概览",
+                              "link": "/江苏省考备考/"
+                        },
+                        {
+                              "text": "申论（A类冲刺七册）",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "00｜2027江苏省考A类申论冲刺总目录与考前8天作战图",
+                                          "link": "/江苏省考备考/申论/00_2027江苏省考A类申论冲刺总目录与考前8天作战图"
+                                    },
+                                    {
+                                          "text": "01｜江苏省考A类2020—2026真题汇总、造题规律与Kiwi技法全解",
+                                          "link": "/江苏省考备考/申论/01_江苏省考A类2020-2026真题汇总与命题规律及Kiwi技法全解"
+                                    },
+                                    {
+                                          "text": "02｜江苏省考A类2020—2023真题（16题）Kiwi体系逐题精析与参考答案",
+                                          "link": "/江苏省考备考/申论/02_江苏省考A类2020-2023真题Kiwi体系逐题精析与参考答案"
+                                    },
+                                    {
+                                          "text": "03｜江苏省考A类2024—2026真题（12题）Kiwi体系逐题精析与参考答案",
+                                          "link": "/江苏省考备考/申论/03_江苏省考A类2024-2026真题Kiwi体系逐题精析与参考答案"
+                                    },
+                                    {
+                                          "text": "04｜近五年真题常见对策梳理与六维实战对策武器库",
+                                          "link": "/江苏省考备考/申论/04_近五年真题常见对策梳理与六维实战对策武器库"
+                                    },
+                                    {
+                                          "text": "05｜2027江苏省考A类（12月6日）全题型精准预测与六大热点范文全集",
+                                          "link": "/江苏省考备考/申论/05_2027江苏省考A类全题型精准预测与六大热点范文全集"
+                                    },
+                                    {
+                                          "text": "06｜申论大作文高分百宝箱：常用金句、万能分论点与首尾框架",
+                                          "link": "/江苏省考备考/申论/06_申论大作文高分百宝箱_金句论点与开头结尾框架"
+                                    }
+                              ]
+                        },
+                        {
+                              "text": "判断推理",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "逻辑判断",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "判断推理 · 逻辑判断复习笔记（花生 + 小P）",
+                                                      "link": "/江苏省考备考/判断推理/逻辑判断/逻辑判断复习笔记"
+                                                }
+                                          ]
+                                    }
+                              ]
+                        },
+                        {
+                              "text": "资料分析",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "02-数据处理与运算分析",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第二节 数据处理与运算分析",
+                                                      "link": "/江苏省考备考/资料分析/02-数据处理与运算分析/数据处理与运算分析"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "03-放缩运算",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第三节 放缩运算（加、减、除、乘）",
+                                                      "link": "/江苏省考备考/资料分析/03-放缩运算/放缩运算"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "04-快速估算",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第四节 快速估算（化除为乘 & 份数思想）",
+                                                      "link": "/江苏省考备考/资料分析/04-快速估算/快速估算"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "05-增速的累积与拆分",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第五节 增速的累积与拆分",
+                                                      "link": "/江苏省考备考/资料分析/05-增速的累积与拆分/增速的累积与拆分"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "06-拉平增长率",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第六节 拉平增长率（含第四课：平均数增长率）",
+                                                      "link": "/江苏省考备考/资料分析/06-拉平增长率/拉平增长率"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "07-分式混合",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第七节 分式混合",
+                                                      "link": "/江苏省考备考/资料分析/07-分式混合/分式混合"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "08-分式比较大小",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第八课 · 分式比较大小 —— 学习笔记",
+                                                      "link": "/江苏省考备考/资料分析/08-分式比较大小/分式比较大小-学习笔记"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "09-比重特殊问题",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "资料分析 · 第九课 比重特殊问题",
+                                                      "link": "/江苏省考备考/资料分析/09-比重特殊问题/比重特殊问题-学习笔记"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "10-年均变化问题",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第十节 年均变化问题（年均增量 & 年均增长率）",
+                                                      "link": "/江苏省考备考/资料分析/10-年均变化问题/年均变化问题"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "11-增长贡献率与拉动增长率",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第十一节 增长贡献率与拉动增长率",
+                                                      "link": "/江苏省考备考/资料分析/11-增长贡献率与拉动增长率/增长贡献率与拉动增长率"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "12-容斥问题",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "第十二课 · 容斥问题",
+                                                      "link": "/江苏省考备考/资料分析/12-容斥问题/容斥问题-课程笔记"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "13-假设代入",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "13 假设代入",
+                                                      "link": "/江苏省考备考/资料分析/13-假设代入/假设代入-课程笔记"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "14-易错点总结",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "14 易错点总结（常见\"坑位\"）",
+                                                      "link": "/江苏省考备考/资料分析/14-易错点总结/易错点总结-课程笔记"
+                                                }
+                                          ]
+                                    },
+                                    {
+                                          "text": "总笔记",
+                                          "collapsed": false,
+                                          "items": [
+                                                {
+                                                      "text": "资料分析总笔记（小P理论体系·完整版）",
+                                                      "link": "/江苏省考备考/资料分析/总笔记/资料分析总笔记"
+                                                }
+                                          ]
+                                    }
+                              ]
+                        }
+                  ]
+            }
+      ],
       "/javascript/": [
             {
                   "text": "JavaScript",
@@ -120,12 +328,12 @@ export default defineConfig({
                                           "link": "/teamwork/git/git-用户名与邮箱配置"
                                     },
                                     {
-                                          "text": "Mac 上公司内网 Git 与项目开发环境准备指南",
-                                          "link": "/teamwork/git/公司环境git配置手册"
-                                    },
-                                    {
                                           "text": "Mac 下 Git / Gitee 配置说明（guidemanageweb）",
                                           "link": "/teamwork/git/本地gitee配置手册"
+                                    },
+                                    {
+                                          "text": "Mac 上公司内网 Git 与项目开发环境准备指南",
+                                          "link": "/teamwork/git/公司环境git配置手册"
                                     },
                                     {
                                           "text": "Git 使用规范与最佳实践 v2.0（团队知识库）",
@@ -347,12 +555,12 @@ export default defineConfig({
                               "link": "/environment/"
                         },
                         {
-                              "text": "Docker 部署操作文档",
-                              "link": "/environment/Docker部署操作文档"
-                        },
-                        {
                               "text": "本地环境与 Docker 选择指南",
                               "link": "/environment/本地环境与Docker选择指南"
+                        },
+                        {
+                              "text": "Docker 部署操作文档",
+                              "link": "/environment/Docker部署操作文档"
                         },
                         {
                               "text": "安装环境",
@@ -367,20 +575,20 @@ export default defineConfig({
                               "collapsed": false,
                               "items": [
                                     {
-                                          "text": "jar包模式启动",
-                                          "link": "/environment/01-快速入门/jar包模式启动"
-                                    },
-                                    {
-                                          "text": "准备环境",
-                                          "link": "/environment/01-快速入门/准备环境"
+                                          "text": "访问系统",
+                                          "link": "/environment/01-快速入门/访问系统"
                                     },
                                     {
                                           "text": "开发环境启动",
                                           "link": "/environment/01-快速入门/开发环境启动"
                                     },
                                     {
-                                          "text": "访问系统",
-                                          "link": "/environment/01-快速入门/访问系统"
+                                          "text": "准备环境",
+                                          "link": "/environment/01-快速入门/准备环境"
+                                    },
+                                    {
+                                          "text": "jar包模式启动",
+                                          "link": "/environment/01-快速入门/jar包模式启动"
                                     }
                               ]
                         },
@@ -389,12 +597,12 @@ export default defineConfig({
                               "collapsed": false,
                               "items": [
                                     {
-                                          "text": "页面开发[vue]",
-                                          "link": "/environment/02-页面开发/页面开发vue"
-                                    },
-                                    {
                                           "text": "页面开发[编码模型vue]",
                                           "link": "/environment/02-页面开发/页面开发编码模型vue"
+                                    },
+                                    {
+                                          "text": "页面开发[vue]",
+                                          "link": "/environment/02-页面开发/页面开发vue"
                                     }
                               ]
                         },
@@ -403,24 +611,24 @@ export default defineConfig({
                               "collapsed": false,
                               "items": [
                                     {
-                                          "text": "Action接口开发",
-                                          "link": "/environment/03-服务开发/Action接口开发"
-                                    },
-                                    {
-                                          "text": "rest接口开发",
-                                          "link": "/environment/03-服务开发/rest接口开发"
+                                          "text": "流程开发",
+                                          "link": "/environment/03-服务开发/流程开发"
                                     },
                                     {
                                           "text": "微服务开发",
                                           "link": "/environment/03-服务开发/微服务开发"
                                     },
                                     {
-                                          "text": "流程开发",
-                                          "link": "/environment/03-服务开发/流程开发"
-                                    },
-                                    {
                                           "text": "组件安装",
                                           "link": "/environment/03-服务开发/组件安装"
+                                    },
+                                    {
+                                          "text": "Action接口开发",
+                                          "link": "/environment/03-服务开发/Action接口开发"
+                                    },
+                                    {
+                                          "text": "rest接口开发",
+                                          "link": "/environment/03-服务开发/rest接口开发"
                                     }
                               ]
                         },
@@ -429,20 +637,12 @@ export default defineConfig({
                               "collapsed": false,
                               "items": [
                                     {
-                                          "text": "F10快速开始",
-                                          "link": "/environment/04-部署调试/F10快速开始"
-                                    },
-                                    {
-                                          "text": "vue部署",
-                                          "link": "/environment/04-部署调试/vue部署"
+                                          "text": "打包发布",
+                                          "link": "/environment/04-部署调试/打包发布"
                                     },
                                     {
                                           "text": "前后端分离部署",
                                           "link": "/environment/04-部署调试/前后端分离部署"
-                                    },
-                                    {
-                                          "text": "打包发布",
-                                          "link": "/environment/04-部署调试/打包发布"
                                     },
                                     {
                                           "text": "热部署",
@@ -451,6 +651,14 @@ export default defineConfig({
                                     {
                                           "text": "远程调试",
                                           "link": "/environment/04-部署调试/远程调试"
+                                    },
+                                    {
+                                          "text": "F10快速开始",
+                                          "link": "/environment/04-部署调试/F10快速开始"
+                                    },
+                                    {
+                                          "text": "vue部署",
+                                          "link": "/environment/04-部署调试/vue部署"
                                     }
                               ]
                         }
@@ -511,12 +719,12 @@ export default defineConfig({
                                           "link": "/实操指南/开发环境启动/"
                                     },
                                     {
-                                          "text": "前端：Vue 组件化（pnpm workspace + vue-web）启动",
-                                          "link": "/实操指南/开发环境启动/前端-vue组件化启动"
-                                    },
-                                    {
                                           "text": "后端：Tomcat 插件（war）启动",
                                           "link": "/实操指南/开发环境启动/后端-tomcat插件启动"
+                                    },
+                                    {
+                                          "text": "前端：Vue 组件化（pnpm workspace + vue-web）启动",
+                                          "link": "/实操指南/开发环境启动/前端-vue组件化启动"
                                     }
                               ]
                         },
@@ -554,6 +762,10 @@ export default defineConfig({
                               "link": "/原生APP/"
                         },
                         {
+                              "text": "华为应用市场（AppGallery）上架指南",
+                              "link": "/原生APP/华为AppGallery上架指南"
+                        },
+                        {
                               "text": "Android App 上架及账号申请详细指南",
                               "link": "/原生APP/Android-App上架通用指南"
                         },
@@ -564,10 +776,6 @@ export default defineConfig({
                         {
                               "text": "uni-app 一键发布到应用市场完整操作指南",
                               "link": "/原生APP/uniapp一键发布指南"
-                        },
-                        {
-                              "text": "华为应用市场（AppGallery）上架指南",
-                              "link": "/原生APP/华为AppGallery上架指南"
                         }
                   ]
             }
