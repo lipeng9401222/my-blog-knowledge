@@ -49,8 +49,45 @@ function updateGiscusTheme() {
   )
 }
 
+let mermaidMod: any = null
+
+async function renderMermaidDiagrams() {
+  if (typeof window === 'undefined') return
+  const blocks = document.querySelectorAll<HTMLElement>('.vp-doc div.language-mermaid')
+  if (!blocks.length) return
+
+  try {
+    if (!mermaidMod) {
+      // @ts-ignore
+      const m = await import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+      mermaidMod = m.default || m
+    }
+    mermaidMod.initialize({
+      startOnLoad: false,
+      theme: isDark.value ? 'dark' : 'default',
+      securityLevel: 'loose'
+    })
+
+    for (let i = 0; i < blocks.length; i++) {
+      const el = blocks[i]
+      if (!el.dataset.mermaidSrc) {
+        const codeEl = el.querySelector('pre code')
+        if (!codeEl || !codeEl.textContent) continue
+        el.dataset.mermaidSrc = codeEl.textContent.trim()
+      }
+      const src = el.dataset.mermaidSrc
+      if (!src) continue
+      const { svg } = await mermaidMod.render(`vp-mermaid-${Date.now()}-${i}`, src)
+      el.innerHTML = `<div class="vp-mermaid-rendered" style="display:flex;justify-content:center;overflow-x:auto;padding:18px 12px;background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider);border-radius:12px;margin:16px 0;">${svg}</div>`
+    }
+  } catch {
+    // 离线环境下保留原始代码块可读性
+  }
+}
+
 onMounted(() => {
   if (showComment.value) loadGiscus()
+  nextTick(() => renderMermaidDiagrams())
 })
 
 watch(
@@ -58,10 +95,14 @@ watch(
   () =>
     nextTick(() => {
       if (showComment.value) loadGiscus()
+      renderMermaidDiagrams()
     })
 )
 
-watch(isDark, () => updateGiscusTheme())
+watch(isDark, () => {
+  updateGiscusTheme()
+  nextTick(() => renderMermaidDiagrams())
+})
 </script>
 
 <template>

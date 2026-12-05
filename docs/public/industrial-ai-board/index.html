@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>化工与钢铁工业 AI / Agent 转型交互式打卡与 2核4G 内存模拟作战台</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --ink-muted: #64748b;
+      --brand: #4f46e5;
+      --brand-soft: rgba(79, 70, 229, 0.1);
+      --brand-border: rgba(79, 70, 229, 0.3);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.12);
+      --line: #dbe2ef;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1c2842;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --brand: #818cf8;
+      --brand-soft: rgba(129, 140, 248, 0.16);
+      --brand-border: rgba(129, 140, 248, 0.4);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.15);
+      --line: #283655;
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .badge.brand { background: var(--brand); color: #fff; border-color: transparent; }
+    h1 { margin: 8px 0 4px; font-size: 22px; }
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .muted { color: var(--ink-muted); font-size: 13px; margin: 0; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+      transition: all 0.18s ease;
+    }
+    button:hover { border-color: var(--brand); color: var(--ink); }
+    button.active { background: var(--brand); color: #fff; border-color: transparent; }
+    .progress-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+    }
+    .bar-track {
+      width: 150px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--brand); transition: width 0.25s ease; }
+    .grid-interval {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .interval-card {
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .interval-card.active {
+      border: 2px solid var(--brand);
+      background: var(--brand-soft);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    .week-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .week-item.active { border: 2px solid var(--brand); background: var(--brand-soft); }
+    .day-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+    @media (max-width: 560px) {
+      .day-row { grid-template-columns: 1fr; gap: 3px; }
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin: 8px 0;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-left: 4px solid var(--brand);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .db-grid, .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .db-card, .mod-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      font-size: 13px;
+    }
+    .meter-big {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .hidden { display: none !important; }
+    a.back-link {
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="row">
+        <div>
+          <div class="badges">
+            <span class="badge brand">前端跨界专属定制</span>
+            <span class="badge">专攻：化工 &amp; 钢铁流程工业</span>
+            <span class="badge">按 6 大周区间推进</span>
+            <a class="back-link" href="../化工与钢铁AI转型实战规划/">← 返回知识库文档专栏</a>
+          </div>
+          <h1>化工与钢铁工业 AI / Agent / FDE 交互式作战台</h1>
+          <p class="muted">涵盖：分周区间打卡计划（W1–W24） · 五大数据库体系路线 · 2核4G 内存模拟器 · 双旗舰产品架构</p>
+        </div>
+        <div class="row">
+          <div class="progress-box">
+            <div style="margin-bottom:4px;color:var(--ink-muted)">周打卡总进度（本地自动保存）</div>
+            <div class="row" style="gap:8px">
+              <div class="bar-track"><div id="progFill" class="bar-fill" style="width:0%"></div></div>
+              <strong id="progText">0 / 16 周</strong>
+            </div>
+          </div>
+          <button id="themeBtn" title="切换深浅色主题">🌗 切换主题</button>
+        </div>
+      </div>
+
+      <nav class="tabs" id="navTabs">
+        <button data-tab="intervals" class="active">🗓️ 按周区间学习计划（6大周区间）</button>
+        <button data-tab="databases">🗄️ 五大数据库体系学习路线</button>
+        <button data-tab="ram">🖥️ 2核4G 云服务器内存模拟器</button>
+        <button data-tab="blueprints">🏭 化工 ChemGuard &amp; 钢铁 SteelTwin</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: 按周区间学习计划 -->
+    <section id="tab-intervals" class="space">
+      <div class="card" style="margin-bottom:16px">
+        <div class="row">
+          <div class="row" style="gap:8px">
+            <span style="font-size:13px;font-weight:700">选择在职节奏：</span>
+            <button data-pace="12w" class="pace-btn">⚡ 3个月极速版（12周）</button>
+            <button data-pace="16w" class="pace-btn active">🔥 4个月标准版（16周·推荐）</button>
+            <button data-pace="24w" class="pace-btn">🛡️ 6个月稳健版（24周）</button>
+          </div>
+          <span id="paceDesc" class="muted">工作日每晚 2 小时单点实验 + 周末 7–8 小时闭环合入项目仓库</span>
+        </div>
+        <div class="grid-interval" id="intervalCards"></div>
+      </div>
+
+      <div class="split-grid">
+        <div id="intervalWeekList"></div>
+        <div class="card" id="intervalWeekDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 五大数据库体系学习路线 -->
+    <section id="tab-databases" class="card hidden">
+      <h2>前端转工业 AI / Agent 必学「五大异构数据库」按周区间学习路线</h2>
+      <p class="muted">告别传统后端 DBA 死磕底层页分裂的弯路！聚焦化工与钢铁双脑 Agent 真实用到的 5 类数据存储引擎，无缝嵌入前 13 周区间：</p>
+      <div class="db-grid" id="dbGrid"></div>
+    </section>
+
+    <!-- TAB 3: 2核4G 内存模拟器 -->
+    <section id="tab-ram" class="card hidden">
+      <div class="row">
+        <div>
+          <h2>2核4G 云服务器实时内存账本与 OOM 风险模拟器</h2>
+          <p class="muted">物理总内存 4,096 MB（内核可见约 3,920 MB），安全常驻水位 ≤ 1,650 MB，极限警戒线 3,350 MB</p>
+        </div>
+        <div class="row" style="gap:8px">
+          <button id="btnPresetSafe" class="active">✅ 推荐：工业全栈黄金组合</button>
+          <button id="btnPresetWeknora">⚠️ 测试：强塞 WeKnora 峰值</button>
+          <button id="btnPresetYuxi">🚨 测试：原版 knowledge-llm 全套</button>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <div class="row">
+          <div>预估内存总占用：<strong id="ramNum" style="font-size:18px">0 MB</strong> / 3,920 MB</div>
+          <span id="ramTag" class="badge">计算中</span>
+        </div>
+        <div class="meter-big"><div id="ramBar" style="height:100%;width:30%;background:var(--ok);transition:all 0.25s"></div></div>
+        <div id="ramTip" class="muted"></div>
+      </div>
+      <div class="mod-grid" id="ramGrid"></div>
+    </section>
+
+    <!-- TAB 4: 化工与钢铁双产品 -->
+    <section id="tab-blueprints" class="card hidden">
+      <div class="row" style="margin-bottom:12px">
+        <h2>80% 底座复用的「化工 + 钢铁」双旗舰求职代表作</h2>
+        <div class="row" style="gap:8px">
+          <button data-bp="chem" class="bp-btn active">🧪 化工旗舰：ChemGuard Copilot</button>
+          <button data-bp="steel" class="bp-btn">🔥 钢铁旗舰：SteelTwin OpsAgent</button>
+        </div>
+      </div>
+      <div id="bpBox"></div>
+    </section>
+  </div>
+
+  <script>
+    const intervalsMeta = [
+      { id: 'I1', name: '周区间一：第 1–2 周', sub: 'Python工程化与2核4G流式网关', db: 'SQLite WAL + PostgreSQL 异步' },
+      { id: 'I2', name: '周区间二：第 3–5 周', sub: '化工钢铁时序清洗与预测建模', db: 'DuckDB + TDengine/TimescaleDB' },
+      { id: 'I3', name: '周区间三：第 6–9 周', sub: 'Yuxi源码、混合RAG与图谱复活', db: 'SQLite-vec/Milvus + Neo4j Cypher' },
+      { id: 'I4', name: '周区间四：第 10–13 周', sub: 'LangGraph、MCP与CopilotKit台', db: 'Checkpointer + Redis Stream + 安全SQL' },
+      { id: 'I5', name: '周区间五：第 14–16 周', sub: '双旗舰上线、黄金评测与求职', db: 'MES幂等约束 + 反馈飞轮表归档' }
+    ];
+
+    const weeks = [
+      { id:'W1', iv:'I1', p:{'12w':'极速 W1上','16w':'标准 第1周','24w':'稳健 第1-2周'}, title:'第 1 周：从 TS/Zod 平移现代 Python 与告警 JSON 提取', dbTask:'初始化 SQLite WAL 审计库，掌握 SQLAlchemy 2.0 Async 模型定义', days:[['周一晚','安装 uv 与 Ruff；对照精读 knowledge-llm 的 backend/pyproject.toml'],['周二晚','TS Interface 平移到 Pydantic v2 强类型校验'],['周三晚','申请 DeepSeek/百炼 API，用 AsyncOpenAI 跑通流式调用'],['周四晚','Structured Outputs 强制提取化工故障设备位号与等级 JSON'],['周五晚','pytest 编写 10 组异常边界单测'],['周末闭环','交付「车间交接班日志 → 结构化故障提取微服务」，50次零崩溃']], cmd:'uv init chemguard && uv add fastapi uvicorn openai pydantic sqlalchemy aiosqlite ruff pytest', dod:'ruff 零警告；50 次非结构化日志提取 100% 通过 Schema 校验并落库 SQLite。' },
+      { id:'W2', iv:'I1', p:{'12w':'极速 W1下','16w':'标准 第2周','24w':'稳健 第3-4周'}, title:'第 2 周：FastAPI 异步流式网关与 2核4G 云服务器加固首航', dbTask:'练习 PostgreSQL JSONB 与联合索引，掌握连接池防泄漏配置', days:[['周一晚','FastAPI StreamingResponse (SSE) 与 Flask 同步机制对比'],['周二晚','asyncio.to_thread 隔离重计算防事件循环假死'],['周三晚','新购 2核4G 服务器挂载 4GB Swap (swappiness=10) 与日志限额'],['周四晚','多阶段瘦身 Dockerfile 与 mem_limit 容器编排'],['周五晚','Nginx proxy_buffering off 保障流式输出零卡顿'],['周末闭环','公网上线首个工业流式网关，常驻内存 < 180MB']], cmd:'sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile', dod:'2核4G Swap 激活，公网 SSE 首字延迟 < 1.2s，并发 /health < 50ms。' },
+      { id:'W3', iv:'I2', p:{'12w':'极速 W2上','16w':'标准 第3周','24w':'稳健 第5-6周'}, title:'第 3 周：化工/钢铁 DCS 时序认知与 Pandas 脏数据治理', dbTask:'用 DuckDB + Parquet 零常驻内存秒查百万行 TEP 化工时序与 SQL 滑窗函数 OVER()', days:[['周一晚','速通 DCS(PV/SV/MV)/SIS/MES 架构与仪表位号 TI-101/XV-203'],['周二晚','下载 TEP 化工 52 变量数据集与 UCI 钢铁能耗/缺陷数据集转存 Parquet'],['周三晚','Pandas 多频采样 resample + ffill 对齐（严禁 bfill 未来穿越）'],['周四晚','实现传感器方差==0 死值检测器与物理量纲硬边界过滤'],['周五晚','用 DuckDB SQL 窗口函数对比 Pandas 计算 10 分钟温升斜率'],['周末闭环','封装工业时序清洗管道并自动生成脏数据体检报告']], cmd:'uv add pandas numpy duckdb pyarrow', dod:'100% 检出死值与超界毛刺，DuckDB 查询十万行滑窗聚合耗时 < 30ms。' },
+      { id:'W4', iv:'I2', p:{'12w':'极速 W2下','16w':'标准 第4周','24w':'稳健 第7周'}, title:'第 4 周：滑窗特征工程与 Scikit-learn 异常检测/钢板缺陷分类', dbTask:'掌握工业现场主流时序库 TDengine（超级表）与 TimescaleDB（超表）设计范式', days:[['周一晚','构造 PV-SV 控制偏差、滑动均值/标准差与工况阶段分桶特征'],['周二晚','按时间轴严格切分 Train/Val/Test（杜绝随机切分泄露）'],['周三晚','IsolationForest 训练化工反应釜无监督异常评分器'],['周四晚','RandomForest/LightGBM 训练钢铁 7 类表面缺陷分类器'],['周五晚','提取 SHAP / Feature Importance 输出可解释异常贡献位号'],['周末闭环','上线 /api/ml/detect 毫秒级左脑推理接口']], cmd:'uv add scikit-learn lightgbm joblib', dod:'单次推理 < 15ms，准确输出 Top-3 异常传感器位号（如 TI-101, FIC-104）。' },
+      { id:'W5', iv:'I2', p:{'12w':'极速 W3','16w':'标准 第5周','24w':'稳健 第8周'}, title:'第 5 周：PyTorch CPU 轻量 LSTM 时序预测与 ONNX 导出', dbTask:'将模型预测置信带与超限预警记录落库时序预警表', days:[['周一晚','安装轻量 CPU 专属版 PyTorch（严禁 3GB CUDA 包撑爆 2C4G）'],['周二晚','编写多变量滑窗 Dataset（过去 30 步预测未来 10 步釜温/连铸热流）'],['周三晚','搭建 2 层轻量 LSTM/GRU 训练并掌握 eval() + no_grad()'],['周四晚','横向理解 PatchTST 与预训练时序基础模型面试考点'],['周五晚','导出 ONNX 模型并用 onnxruntime（限 2 线程）极速推理'],['周末闭环','合入 2核4G 容器实现提前 10 分钟反应釜飞温预警曲线']], cmd:'uv pip install torch --index-url https://download.pytorch.org/whl/cpu\nuv add onnx onnxruntime', dod:'2C4G 单次 ONNX 预测延迟 < 30ms，容器总内存稳控在 450MB 内。' },
+      { id:'W6', iv:'I3', p:{'12w':'极速 W4','16w':'标准 第6周','24w':'稳健 第9周'}, title:'第 6 周：伴读 knowledge-llm 源码 & 攻克化工跨页联锁表 ETL', dbTask:'设计知识库文件元数据表与 content_hash 增量去重表（对标 Yuxi models_knowledge.py）', days:[['周一晚','精读 knowledge-llm 的 unified.py 与 ragflow_like/parsers/laws.py'],['周二晚','收集应急管理部危化工艺要求 PDF、MSDS 与钢铁连铸规程'],['周三晚','用 Docling / 离线 MinerU 解析含跨页温压联锁表的复杂 PDF'],['周四晚','编写跨页表头自动继承 + 行转自然语言 + 位号 TI-101 正则归一化'],['周五晚','仿写 industrial_sop.py 分块器，注入 status="active" 元数据'],['周末闭环','跑通 10 份真实化工/钢铁规程 PDF 父子切片入库流水线']], cmd:'uv add docling pymupdf jieba rank-bm25', dod:'跨页联锁表 100% 完整保留表头与阈值，零残缺截断切片。' },
+      { id:'W7', iv:'I3', p:{'12w':'极速 W5上','16w':'标准 第7周','24w':'稳健 第10周'}, title:'第 7 周：四级混合检索（向量+词典BM25+重排）与防旧规程过滤', dbTask:'吃透向量索引 HNSW vs IVF_FLAT、Metadata 前置硬过滤，实操 SQLite-vec/Chroma 与 Milvus 原理', days:[['周一晚','精读 knowledge-llm 的 milvus.py 双路混合检索与 WeightedRanker'],['周二晚','搭建 2C4G 友好的 ChromaDB/SQLite-vec + 云端 bge-m3 稠密检索'],['周三晚','挂载 jieba 工业位号/钢种专有词典（防拆碎 R-301、Q345R）+ BM25'],['周四晚','落实 effective_status=="active" 前置硬过滤 + RRF + bge-reranker'],['周五晚','实现子块精准命中 -> 回溯完整父章节与整表上下文'],['周末闭环','30 题陷阱评测：废止旧规程命中率 0%，位号 Top-3 召回 ≥ 90%']], cmd:'uv add chromadb sqlite-vec aiohttp', dod:'搜 TI-101 绝不串号 TI-102；故意混入的作废旧版规程零误召。' },
+      { id:'W8', iv:'I3', p:{'12w':'极速 W5下','16w':'标准 第8周','24w':'稳健 第11周'}, title:'第 8 周：LangChain/LlamaIndex 双框架对照与工业联锁本体建图', dbTask:'用 Neo4j Aura 免费云沙箱 30 分钟速通 5 句核心 Cypher，本地落地 SQLite 节点边表', days:[['周一晚','分别用 LangChain 与 LlamaIndex 封装混合检索器对比边界'],['周二晚','定义化工/钢铁统一「8类实体 × 9类因果关系」知识图谱本体'],['周三晚','在 Neo4j Aura 云免费库手写 Cypher 变长路径 [*1..3] 练熟面试语法'],['周四晚','编写确定性脚本将 HAZOP/SIS 因果矩阵导入本地 NetworkX + SQLite'],['周五晚','实现 3 跳确定性溯源（测点高报 -> 故障阀门 -> SIS联锁 -> SOP条款）'],['周末闭环','完成 300+ 节点化工反应釜联锁图谱，内存仅占 ~45MB']], cmd:'uv add langchain llama-index-core networkx', dod:'跨文档多跳联锁追问 100% 给出完整因果链，查询延迟 < 10ms。' },
+      { id:'W9', iv:'I3', p:{'12w':'极速 W6','16w':'标准 第9周','24w':'稳健 第12周'}, title:'第 9 周：复活 knowledge-llm 被砍掉的知识图谱（LightRAG + G6）', dbTask:'实现图数据库边级版本状态联动过滤与实体别名消歧表', days:[['周一晚','用 PropertyGraphIndex / LightRAG 从事故案例自动抽取三元组'],['周二晚','实体对齐：将口语“一号聚合釜”消歧合并至标准台账 R-101'],['周三晚','利用前端优势与 @antv/g6 编写交互式故障传播因果图组件'],['周四晚','点击图谱中 SOP 节点右侧联动展开原文并高亮页码条款'],['周五晚','总结 2C4G 嵌入式图谱 vs 8G Neo4j 升级架构对照'],['周末闭环','交付先导项目《LightYuxi-SOP 工业规程图谱问答台》']], cmd:'pnpm add @antv/g6 lucide-react', dod:'前端丝滑渲染多跳因果子图并联动原文高亮，全栈常驻 < 900MB。' },
+      { id:'W10', iv:'I4', p:{'12w':'极速 W7','16w':'标准 第10周','24w':'稳健 第13-14周'}, title:'第 10 周：LangGraph 有状态图编排与持久化中断恢复', dbTask:'深入 AsyncSqliteSaver / PostgresSaver 状态快照表结构与 thread_id 隔离', days:[['周一晚','精读 knowledge-llm 的 ChatbotAgent 与 SummaryOffloadMiddleware'],['周二晚','Redux/Pinia 状态机思维迁移至 LangGraph StateGraph'],['周三晚','实现三路并行取证扇出（时序特征 + 图谱溯源 + 混合RAG）'],['周四晚','挂载 AsyncSqliteSaver 实现断网/刷新页面无损续跑'],['周五晚','攻克 interrupt() 与 Command(resume=...) 人工审批挂起'],['周末闭环','跑通带超时熔断降级的双脑协同诊断状态机']], cmd:'uv add langgraph langgraph-checkpoint-sqlite', dod:'重启容器后仍可通过 thread_id 恢复挂起审批态继续执行。' },
+      { id:'W11', iv:'I4', p:{'12w':'极速 W8上','16w':'标准 第11周','24w':'稳健 第15周'}, title:'第 11 周：FastMCP 标准工业工具、安全 Text-to-SQL 与 n8n 巡检', dbTask:'实操 Redis Stream 断线续传队列（对标 Yuxi ARQ）与 sqlglot AST 只读 SQL 沙箱', days:[['周一晚','用 FastMCP 封装时序查询、图谱检索与模拟 MES 派单工具'],['周二晚','实现受控 Text-to-SQL 三道锁（只读账号 + sqlglot AST 拦截写语句）'],['周三晚','2核4G 启动 n8n (mem_limit: 512m) 定时巡检异常推送飞书告警卡'],['周四晚','横向对比 Dify / FastGPT 低代码编排与 LangGraph 边界'],['周五晚','结合 knowledge-llm 学习 Redis Stream 异步任务取消与断线续传'],['周末闭环','打通「异常触发 -> n8n 飞书通知 -> 跳转工作台」闭环']], cmd:'uv add mcp sqlglot redis arq', dod:'恶意 DROP/UPDATE SQL 100% 被 AST 拦截；n8n 内存严格不超 512MB。' },
+      { id:'W12', iv:'I4', p:{'12w':'极速 W8下','16w':'标准 第12周','24w':'稳健 第16-17周'}, title:'第 12 周：CopilotKit v2 + AG-UI 1.0 接入与生成式 ECharts 诊断卡', dbTask:'高频传感器环形缓冲区与低频 AG-UI 会话持久化读写分离', days:[['周一晚','对比 knowledge-llm 手搓流痛点，吃透 CopilotKit + AG-UI 1.0 三层架构'],['周二晚','搭建 Hono CopilotRuntime 对接 Python FastAPI LangGraphAgent'],['周三晚','实操 useAgent 双向共享状态（左侧切反应釜/高炉，右侧实时感知）'],['周四晚','实操 useRenderToolCall 在聊天流内受控渲染 ECharts 实测/预测双曲线卡'],['周五晚','实现 SOP 条款悬浮预览卡与骨架屏防抖'],['周末闭环','完成工业三栏协同工作台主体交互联调']], cmd:'pnpm add @copilotkit/react-core @copilotkit/react-ui @copilotkit/runtime echarts', dod:'高频波形 60FPS 流畅刷新不阻塞对话流，生成式诊断卡精准弹出。' },
+      { id:'W13', iv:'I4', p:{'12w':'极速 W9','16w':'标准 第13周','24w':'稳健 第18周'}, title:'第 13 周：useHumanInTheLoop 车间审批与大屏操控闭环', dbTask:'落地 MES 工单表 ON CONFLICT 幂等约束与 hitl_feedback_flywheel 专家修正表', days:[['周一晚','实操 useHumanInTheLoop 拦截高危派单并弹出可改参审批卡'],['周二晚','车间班长微调阀门建议开度点击批准 -> respond() 恢复后端写库'],['周三晚','实操 useFrontendTool 一句话自动缩放左侧图表聚焦故障时间窗'],['周四晚','后端二次硬校验 RBAC 角色、物理安全上下限与幂等键'],['周五晚','驳回案例自动写入 feedback_flywheel 评测回流表'],['周末闭环','端到端录制「预警 -> 图谱 -> 图表联动 -> 人工改参派单」闭环']], cmd:'uv run pytest tests/test_hitl_idempotency.py', dod:'未经人工批准 0 写操作入库；重复点击提交绝不产生重复工单。' },
+      { id:'W14', iv:'I5', p:{'12w':'极速 W10','16w':'标准 第14周','24w':'稳健 第19-20周'}, title:'第 14 周：化工旗舰《ChemGuard Copilot》合成与 2核4G 公网上线', dbTask:'配置 SQLite 定时热备脚本与接口防刷限流保护', days:[['周一晚','打磨 3 大化工实景剧本（冷却阀卡涩飞温、组分超压、死值误报识别）'],['周二晚','开发在线实时回放器（面试官打开网页即可看到流动波形并一键注入故障）'],['周三晚','完善 P&ID 位号高亮、HAZOP 五元组展示与 MSDS 卡片'],['周四晚','按 mem_limit 配额将全栈部署上 2核4G 云服务器并配好 HTTPS'],['周五晚','24 小时内存与并发稳定性压测（常驻稳控 1.1–1.4GB）'],['周末闭环','《ChemGuard Copilot》正式发布上线']], cmd:'docker compose -f docker-compose.prod.yml up -d && docker stats --no-stream', dod:'手机/电脑点开公网链接即可零门槛交互体验完整化工安全协同流。' },
+      { id:'W15', iv:'I5', p:{'12w':'极速 W11','16w':'标准 第15周','24w':'稳健 第21-22周'}, title:'第 15 周：派生钢铁《SteelTwin》& 60题黄金评测集四轮量化提分', dbTask:'接入 Langfuse 追踪库统计各节点延迟、Token 成本与 SQL/检索耗时', days:[['周一晚','复用 80% 底座挂载钢铁包（连铸黏结漏钢温差预警 + 7类钢板缺陷 + 改判图谱）'],['周二晚','顶部上线「精细化工反应釜 ↔ 钢铁高炉连铸」双行业一键切换器'],['周三晚','编写 60 题黄金评测集（跨页表、相似位号、作废旧规程、3跳联锁）'],['周四晚','Promptfoo 跑完 4 轮消融实验（裸向量 55% -> 混搜+重排+图谱 92%）'],['周五晚','接入 Langfuse 导出全链路追踪瀑布图与大小模型路由省 70% 成本报告'],['周末闭环','将四轮量化提分大表与在线 Demo 置顶写入 GitHub README']], cmd:'npx promptfoo@latest eval -c promptfooconfig.yaml', dod:'真实跑出四轮评测提分表与 Langfuse 截图，形成碾压级简历证据链。' },
+      { id:'W16', iv:'I5', p:{'12w':'极速 W12','16w':'标准 第16周','24w':'稳健 第23-24周'}, title:'第 16 周：FDE 车间 ROI 汇报单、简历重构与模拟面试通关', dbTask:'复盘总结五大数据库（PG/SQLite、向量、TSDB/DuckDB、图谱、Redis）面试必考 8 问', days:[['周一晚','撰写一页式《车间异常诊断 POC 商业 ROI 测算与私有化交付方案》'],['周二晚','按黄金分镜录制 3 分钟高清演示视频（防面试现场网络波动）'],['周三晚','套用 STAR 模板生成「化工专投版 / 钢铁专投版 / 通用 Agent&FDE 版」三份简历'],['周四晚','演练工业 AI 夺命八问（防数据泄露、跨页表、为什么不用大模型控阀门等）'],['周五晚','梳理数据库选型话术（何时用 pgvector 一库三用，何时上 TDengine/Milvus）'],['周末闭环','全真脱稿 20 分钟架构宣讲演练，正式开启定向投递斩获 Offer！']], cmd:'# 投递武器包：公网在线站 + 3分钟视频 + 4轮Eval报告 + 双行业切换展示', dod:'对着架构图脱稿讲透双脑安全边界、知识图谱复活与量化优化全过程。' }
+    ];
+
+    const dbs = [
+      { step:'第一站（嵌入第 1–2 周）', name:'关系与多模基石：SQLite (WAL) & PostgreSQL 16', role:'管业务主表、RBAC权限、LangGraph 断点记忆 (Checkpointer)、MES 幂等工单与反馈飞轮', learn:['SQL 窗口函数 OVER (PARTITION BY tag ORDER BY ts) 直接算滑窗均值与斜率','ON CONFLICT (idempotency_key) DO NOTHING 防重复派单','JSONB + GIN 索引存动态配置，SQLAlchemy 2.0 Async 异步连接池','安全受控 Text-to-SQL 三道锁（只读账号 + 视图注释 + sqlglot AST 拦截）'], fit:'🟢 SQLite 嵌入式仅占 ~10MB；单机 PG 锁共享内存可跑在 ~250MB' },
+      { step:'第二站（嵌入第 3–5 周）', name:'工业时序与列式引擎：DuckDB + TDengine / TimescaleDB', role:'直击化工/钢铁 JD 第二条！管 DCS/SCADA 高频传感器温度、压力、热电偶历史数据流', learn:['2C4G 零常驻内存王牌：DuckDB 直接秒查百万行压缩 Parquet 时序文件','国产化工厂/电厂霸主 TDengine：“一测点一子表 + 同类设备超级表 (STable)”模型','PG 生态 TimescaleDB：Hypertable 自动时间分区与 time_bucket 降采样聚合','理解为什么普通 MySQL 单表存秒级传感器一个月就会写崩查崩'], fit:'🟢 2C4G 强烈首推 DuckDB + Parquet（0MB 守护进程开销！）' },
+      { step:'第三站（嵌入第 6–7 周）', name:'向量与混合检索引擎：SQLite-vec / Chroma → pgvector → Milvus', role:'管化工 SOP、MSDS、HAZOP 表格与钢铁质检标准的稠密语义 + 词法混合检索', learn:['三大距离度量 (Cosine/IP/L2) 与两大索引 (HNSW 高速吃内存 vs IVF_FLAT 省内存)','核心考点：Metadata Pre-filtering（前置硬过滤防召回作废旧版规程）vs Post-filtering 大坑','结合 knowledge-llm 的 milvus.py 掌握稠密向量 + 中文 BM25 双路融合','政企私有化高性价比方案：一颗 PostgreSQL + pgvector + ParadeDB 顶替三个库'], fit:'🟢 2C4G 用 SQLite-vec/Chroma (~80MB) 或 Zilliz 云免费 Serverless；🔴 禁同机跑单机 Milvus (~2GB+)' },
+      { step:'第四站（嵌入第 8–9 周）', name:'因果图数据库：NetworkX + SQLite / LightRAG → Neo4j (Cypher)', role:'管「反应釜 ↔ 传感器位号 ↔ 阀门 ↔ SIS联锁 ↔ SOP条款」2~4 跳因果故障传播溯源', learn:['明白多跳未知深度因果链路为何用 SQL 5 层自连接极难维护','用 Neo4j Aura 免费云沙箱 30 分钟练熟核心 5 句 Cypher (*1..3 变长路径、shortestPath)','本地 2C4G 用 NetworkX 内存图 + SQLite 边表（含边级版本过滤）落地生产','非结构化事故报告增量建图：LightRAG / PropertyGraphIndex 实体对齐消歧'], fit:'🟢 NetworkX+SQLite 仅占 ~45MB；🔴 严禁在 2C4G 本地起 Neo4j JVM (~1.6GB)' },
+      { step:'第五站（嵌入第 10–11 周）', name:'内存流与队列引擎：Redis 7 (Stream / ARQ / Cache)', role:'对照 knowledge-llm 源码：管长耗时 Agent 断线重连事件流、PDF 解析异步削峰队列与语义缓存', learn:['Redis Stream (XADD / XREAD) 实现刷新浏览器后 SSE 思考流按序续传','轻量 Python 异步队列 ARQ (max_jobs=1) 串行削峰防止并发解析 PDF 撑爆内存','高频相似规程问题缓存降本与工单审批分布式防重锁'], fit:'🟢 Redis 7 Alpine 限制 maxmemory 128mb 常驻仅 ~35MB' }
+    ];
+
+    const ramMods = [
+      { id:'os', name:'Ubuntu 内核 + systemd + Docker 底噪', mb:600, lock:true, tag:'系统必占' },
+      { id:'nginx', name:'Nginx 反代 + 静态工作台 (proxy_buffering off)', mb:50, on:true, tag:'🟢 推荐常驻' },
+      { id:'copilot', name:'CopilotRuntime (Hono 极轻 AG-UI 网关)', mb:150, on:true, tag:'🟢 推荐常驻' },
+      { id:'py', name:'FastAPI + LangGraph + DuckDB + SQLite-vec + NetworkX图谱', mb:390, on:true, tag:'🟢 核心右脑' },
+      { id:'ml', name:'Pandas + Scikit-learn + ONNX/PyTorch-CPU 时序引擎', mb:280, on:true, tag:'🟢 核心左脑' },
+      { id:'redis', name:'Redis 7 Alpine (maxmemory 128mb 队列与缓存)', mb:45, on:true, tag:'🟢 极轻中间件' },
+      { id:'n8n', name:'n8n 定时巡检飞书告警容器 (mem_limit: 512m)', mb:380, on:false, tag:'🟡 按需选装' },
+      { id:'fastgpt', name:'FastGPT 全套 (含本地 MongoDB + pgvector)', mb:1950, on:false, tag:'🟡 建议卸载DB' },
+      { id:'weknora', name:'WeKnora 核心栈 + docreader 解析化工 PDF 峰值', mb:2350, on:false, tag:'🔴 混部易爆' },
+      { id:'yuxi', name:'原版 knowledge-llm 全套 (Milvus 2.5 + MinIO + PG + 沙箱)', mb:3400, on:false, tag:'🔴 必做五刀瘦身' },
+      { id:'neo4j', name:'Neo4j 图数据库容器 (JVM 堆 + 页缓存)', mb:1550, on:false, tag:'🔴 改用NetworkX/Aura' },
+      { id:'ollama', name:'本地 Ollama 跑 7B 量化大模型', mb:4800, on:false, tag:'🔴 秒级死机' }
+    ];
+
+    const blueprints = {
+      chem: {
+        title: '🧪 化工一号旗舰：ChemGuard Copilot（精细化工反应釜热失控预警、HAZOP 图谱溯源与联锁处置工作台）',
+        scene: '精准狙击你上传的化工 AI 应用工程师 JD！针对放热反应釜因夹套冷却水阀（XV-203）卡涩引发飞温风险，解决夜班操作员面对并发报警翻阅百页 HAZOP 与 SOP 滞后、易误引作废旧规程的核心痛点。',
+        stack: '公开数据集：Tennessee Eastman Process (TEP 52维传感器/21类故障) + 应急管理部18种危险化工工艺安全控制要求PDF ｜ 技术栈：DuckDB/Pandas + IsolationForest + ONNX LSTM + SQLite-vec/BM25 + NetworkX因果图谱 + LangGraph + CopilotKit (React + ECharts + @antv/g6)',
+        highlights: [
+          '左脑确定性预警：死值检测 + PV-SV 偏差滑窗特征 + CPU LSTM 提前 10 分钟预测釜温突破 195℃ SIS 联锁红线。',
+          '右脑图谱多跳归因：从 TI-101 高报自动沿图谱追溯 XV-203 冷却阀与 SIS-102 联锁逻辑，前置硬过滤 100% 屏蔽废止旧版规程。',
+          '前端护城河闭环：三栏暗黑工作台流式弹出 ECharts 实测/预测双曲线卡，车间班长在 HITL 审批卡微调参数批准后幂等写入模拟 MES 工单。'
+        ]
+      },
+      steel: {
+        title: '🔥 钢铁二号旗舰：SteelTwin OpsAgent（高炉/连铸过程异常归因、钢板缺陷诊断与排产协同智能体）',
+        scene: '复用 ChemGuard 80% 全栈骨架，2 周内快速派生！针对连铸结晶器双排热电偶温差倒置引发“黏结漏钢”以及热轧板坯 7 类表面缺陷人工改判排产慢的痛点，通杀冶金/钢铁/重工大厂。',
+        stack: '公开数据集：UCI Steel Plates Faults (7类钢板缺陷) + UCI Steel Energy + 模拟结晶器热电偶流 ｜ 技术栈：LightGBM + TreeSHAP 可解释缺陷归因 + LightRAG 交接班案例图谱 + LangGraph + CopilotKit 双行业一键切换器',
+        highlights: [
+          '可解释质量检测：毫秒级识别夹杂、划伤、裂纹等 7 类钢板缺陷，并用 SHAP 值指出关键异常工艺特征。',
+          '跨工序图谱溯源：板坯缺陷自动回溯所属浇次/炉次、连铸拉速与二冷水制度，匹配国标牌号（如 Q345R -> Q235B）降级改判规则。',
+          '受控排产协同：生成改判与重排产建议单，经质检主管 HITL 乐观锁审批后回写模拟 MES 排产计划表。'
+        ]
+      }
+    };
+
+    let curPace = '16w';
+    let curIv = 'I1';
+    let curWeek = 'W1';
+    let doneMap = {};
+    try { doneMap = JSON.parse(localStorage.getItem('chem_steel_done_v2') || '{}'); } catch (e) {}
+
+    function syncProgress() {
+      const cnt = weeks.filter(w => doneMap[w.id]).length;
+      document.getElementById('progFill').style.width = Math.round((cnt / weeks.length) * 100) + '%';
+      document.getElementById('progText').textContent = cnt + ' / ' + weeks.length + ' 周';
+    }
+
+    function renderIntervals() {
+      document.getElementById('intervalCards').innerHTML = intervalsMeta.map(m => {
+        const wIn = weeks.filter(w => w.iv === m.id);
+        const dCnt = wIn.filter(w => doneMap[w.id]).length;
+        return `
+          <div data-iv="${m.id}" class="interval-card ${curIv === m.id ? 'active' : ''}">
+            <div style="font-size:12px;font-weight:700;color:var(--brand)">${m.name}（${dCnt}/${wIn.length}）</div>
+            <div style="font-size:13px;font-weight:700;margin:4px 0">${m.sub}</div>
+            <div style="font-size:11px;color:var(--ink-muted)">🗄️ ${m.db}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.interval-card').forEach(el => {
+        el.addEventListener('click', () => {
+          curIv = el.getAttribute('data-iv');
+          const first = weeks.find(w => w.iv === curIv);
+          if (first) curWeek = first.id;
+          renderIntervals();
+        });
+      });
+
+      const subWeeks = weeks.filter(w => w.iv === curIv);
+      document.getElementById('intervalWeekList').innerHTML = subWeeks.map(w => `
+        <div data-wk="${w.id}" class="week-item ${curWeek === w.id ? 'active' : ''}">
+          <div class="row">
+            <span class="badge">${w.p[curPace]}</span>
+            <label style="font-size:12px;cursor:pointer" onclick="event.stopPropagation()">
+              <input type="checkbox" data-chk="${w.id}" ${doneMap[w.id] ? 'checked' : ''} /> 已完成打卡
+            </label>
+          </div>
+          <div style="font-size:14px;font-weight:700;margin-top:6px">${w.title}</div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.week-item').forEach(el => {
+        el.addEventListener('click', () => {
+          curWeek = el.getAttribute('data-wk');
+          renderIntervals();
+        });
+      });
+      document.querySelectorAll('input[data-chk]').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          doneMap[chk.getAttribute('data-chk')] = e.target.checked;
+          try { localStorage.setItem('chem_steel_done_v2', JSON.stringify(doneMap)); } catch (err) {}
+          syncProgress();
+          renderIntervals();
+        });
+      });
+
+      const w = weeks.find(x => x.id === curWeek) || subWeeks[0];
+      document.getElementById('intervalWeekDetail').innerHTML = `
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge brand">${w.p[curPace]}</span>
+          <span class="badge">🗄️ 同步数据库：${w.dbTask}</span>
+        </div>
+        <h3>${w.title}</h3>
+        <div style="margin:12px 0">
+          ${w.days.map(d => `<div class="day-row"><strong style="color:var(--brand)">${d[0]}</strong><span>${d[1]}</span></div>`).join('')}
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--ink-muted)">💻 本周核心实操命令参考</div>
+        <pre>${w.cmd}</pre>
+        <div class="callout"><strong>✅ 本周通关验收门禁（DoD）：</strong>${w.dod}</div>
+      `;
+    }
+
+    function renderDbs() {
+      document.getElementById('dbGrid').innerHTML = dbs.map(d => `
+        <div class="db-card">
+          <div style="font-size:12px;font-weight:700;color:var(--brand)">${d.step}</div>
+          <h3 style="margin:4px 0 6px">${d.name}</h3>
+          <p class="muted" style="margin-bottom:8px">${d.role}</p>
+          <ul style="padding-left:18px;margin:8px 0">
+            ${d.learn.map(x => `<li style="margin-bottom:4px">${x}</li>`).join('')}
+          </ul>
+          <div style="padding-top:8px;border-top:1px solid var(--line);font-size:12px;font-weight:600">${d.fit}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderRam() {
+      document.getElementById('ramGrid').innerHTML = ramMods.map(m => `
+        <label class="mod-card" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+          <input type="checkbox" data-rm="${m.id}" ${m.on || m.lock ? 'checked' : ''} ${m.lock ? 'disabled' : ''} style="margin-top:4px" />
+          <div style="flex:1">
+            <div class="row"><strong>${m.name}</strong><span style="font-family:monospace;font-weight:700">${m.mb} MB</span></div>
+            <div style="font-size:12px;color:var(--ink-muted);margin-top:4px">${m.tag}</div>
+          </div>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('input[data-rm]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const item = ramMods.find(x => x.id === chk.getAttribute('data-rm'));
+          if (item && !item.lock) item.on = chk.checked;
+          updateRamCalc();
+        });
+      });
+      updateRamCalc();
+    }
+
+    function updateRamCalc() {
+      const used = ramMods.reduce((s, m) => s + ((m.on || m.lock) ? m.mb : 0), 0);
+      const pct = Math.min(100, Math.round((used / 3920) * 100));
+      document.getElementById('ramNum').textContent = used + ' MB';
+      const bar = document.getElementById('ramBar');
+      const tag = document.getElementById('ramTag');
+      const tip = document.getElementById('ramTip');
+      bar.style.width = pct + '%';
+      if (used <= 1900) {
+        bar.style.background = 'var(--ok)';
+        tag.textContent = '🟢 安全黄金水位（留足 >2GB 峰值余量）';
+        tip.textContent = '稳如磐石！即使并发执行文档解析或 Pandas 时序滑窗计算也绝不触发 OOM。';
+      } else if (used <= 3350) {
+        bar.style.background = 'var(--warn)';
+        tag.textContent = '🟡 临界吃紧水位（突发易入 Swap 卡顿）';
+        tip.textContent = '物理余量已不足 1GB，高负载时将频繁读写 Swap 导致响应变慢。';
+      } else {
+        bar.style.background = 'var(--err)';
+        tag.textContent = '🚨 OOM 爆内存红线（Linux 将强杀容器！）';
+        tip.textContent = '已超出 2核4G 极限！请取消勾选红灯重型组件，按第 01/02 册做无损云端卸载或嵌入式替换。';
+      }
+    }
+
+    function setRamPreset(ids) {
+      ramMods.forEach(m => { if (!m.lock) m.on = ids.includes(m.id); });
+      renderRam();
+    }
+
+    function renderBp(k) {
+      const b = blueprints[k];
+      document.getElementById('bpBox').innerHTML = `
+        <div class="db-card">
+          <h3>${b.title}</h3>
+          <p style="margin:8px 0">${b.scene}</p>
+          <div class="callout" style="margin:10px 0">${b.stack}</div>
+          <ul style="padding-left:18px;margin:8px 0">
+            ${b.highlights.map(h => `<li style="margin-bottom:6px">${h}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#navTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-tab');
+        ['intervals', 'databases', 'ram', 'blueprints'].forEach(id => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== t);
+        });
+        document.querySelectorAll('#navTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.pace-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curPace = btn.getAttribute('data-pace');
+        document.querySelectorAll('.pace-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderIntervals();
+      });
+    });
+
+    document.getElementById('btnPresetSafe').addEventListener('click', () => setRamPreset(['nginx','copilot','py','ml','redis','n8n']));
+    document.getElementById('btnPresetWeknora').addEventListener('click', () => setRamPreset(['nginx','py','ml','weknora']));
+    document.getElementById('btnPresetYuxi').addEventListener('click', () => setRamPreset(['yuxi','ml']));
+
+    document.querySelectorAll('.bp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bp-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBp(btn.getAttribute('data-bp'));
+      });
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    syncProgress();
+    renderIntervals();
+    renderDbs();
+    renderRam();
+    renderBp('chem');
+  </script>
+</body>
+</html>

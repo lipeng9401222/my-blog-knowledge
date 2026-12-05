@@ -8,13 +8,21 @@ hero:
   tagline: 聚合前端工程、团队协作、AI 技术与 Python 爬虫内容，内置全文搜索与开发资源导航。
   actions:
     - theme: brand
-      text: 开始阅读 →
-      link: /teamwork/
+      text: 化工与钢铁AI转型全书 →
+      link: /化工与钢铁AI转型实战规划/
+    - theme: alt
+      text: 按周区间学习计划
+      link: /化工与钢铁AI转型实战规划/按周区间学习计划/
     - theme: alt
       text: 开发资源
       link: /#dev-resources
 
 features:
+  - icon: 🏭
+    title: 化工与钢铁 AI / Agent 转型
+    details: 2核4G服务器边界、knowledge-llm源码与知识图谱、五大数据库、CopilotKit、按周区间学习路线与双旗舰产品
+    link: /化工与钢铁AI转型实战规划/
+    linkText: 进入专栏
   - icon: ⚡
     title: JavaScript
     details: 核心语法、Promise、Event Loop、原型链、闭包、ES6+ 特性深度解析

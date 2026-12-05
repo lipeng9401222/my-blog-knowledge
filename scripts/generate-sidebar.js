@@ -30,11 +30,16 @@ const DISPLAY_NAMES = {
   weekly: '每周学习计划',
   'scraping-guide': '爬虫指南',
   '江苏省考备考': '江苏省考备考',
-  '申论': '申论（A类冲刺八册）'
+  '申论': '申论（A类冲刺八册）',
+  '化工与钢铁AI转型实战规划': '化工与钢铁AI转型',
+  '按周区间学习计划': '按周区间学习计划（W1–W24）',
+  '技术底座与架构专册': '技术底座与数据库专册',
+  '实战产品与打磨专册': '化工与钢铁实战产品全案'
 }
 
-const TOP_LEVEL_ORDER = ['江苏省考备考', 'javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
+const TOP_LEVEL_ORDER = ['化工与钢铁AI转型实战规划', '江苏省考备考', 'javascript', 'react', 'vue', 'engineering', 'performance', 'teamwork', 'ai', 'python', 'environment', 'mac']
 const SECTION_ORDER = {
+  '化工与钢铁AI转型实战规划': ['按周区间学习计划', '技术底座与架构专册', '实战产品与打磨专册'],
   '江苏省考备考': ['申论', '数量与判断冲刺', '判断推理', '资料分析'],
   teamwork: ['git'],
   ai: ['skills', 'tools', 'applications', 'learning-roadmap'],
@@ -403,6 +408,7 @@ function updateConfigFile() {
 
   const navItems = [
     `{ text: '首页', link: '/' }`,
+    `{ text: '化工与钢铁AI转型', items: [{ text: '转型全书总览', link: '/化工与钢铁AI转型实战规划/' }, { text: '按周区间学习计划（W1–W24）', link: '/化工与钢铁AI转型实战规划/按周区间学习计划/' }, { text: '五大数据库学习路线', link: '/化工与钢铁AI转型实战规划/技术底座与架构专册/04_工业AI与Agent五大数据库学习路线' }, { text: '交互式打卡与2核4G模拟站', link: '/industrial-ai-board/', target: '_blank', rel: 'noopener' }] }`,
     `{ text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }, { text: '数量与判断真题精讲站', link: '/xingce-2027/', target: '_blank', rel: 'noopener' }] }`,
     `{ text: '开发资源', link: '/#dev-resources' }`,
     `{ text: '前端技术', items: [{ text: 'JavaScript', link: '/javascript/' }, { text: 'React', link: '/react/' }, { text: 'Vue', link: '/vue/' }] }`,

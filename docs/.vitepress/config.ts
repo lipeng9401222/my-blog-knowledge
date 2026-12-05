@@ -5,6 +5,7 @@ export default defineConfig({
   title: '前端知识库',
   description: '系统化的前端、团队协作与 AI 技术文档',
   lang: 'zh-CN',
+  appearance: { initialValue: 'light' as any },
   ignoreDeadLinks: true,
   // GitHub Pages 部署时需要设置 base
   // 如果你的仓库名是 my-blog-knowledge，则 base 为 /my-blog-knowledge/
@@ -16,6 +17,7 @@ export default defineConfig({
     // 导航栏
     nav: [
       { text: '首页', link: '/' },
+      { text: '化工与钢铁AI转型', items: [{ text: '转型全书总览', link: '/化工与钢铁AI转型实战规划/' }, { text: '按周区间学习计划（W1–W24）', link: '/化工与钢铁AI转型实战规划/按周区间学习计划/' }, { text: '五大数据库学习路线', link: '/化工与钢铁AI转型实战规划/技术底座与架构专册/04_工业AI与Agent五大数据库学习路线' }, { text: '交互式打卡与2核4G模拟站', link: '/industrial-ai-board/', target: '_blank', rel: 'noopener' }] },
       { text: '江苏省考备考', items: [{ text: '备考总览与申论全书', link: '/江苏省考备考/' }, { text: '政治理论200题刷题站', link: '/zhengzhi-2027/', target: '_blank', rel: 'noopener' }, { text: '数量与判断真题精讲站', link: '/xingce-2027/', target: '_blank', rel: 'noopener' }] },
       { text: '开发资源', link: '/#dev-resources' },
       { text: '前端技术', items: [{ text: 'JavaScript', link: '/javascript/' }, { text: 'React', link: '/react/' }, { text: 'Vue', link: '/vue/' }] },
@@ -29,6 +31,83 @@ export default defineConfig({
 
     // 侧边栏（由 generate-sidebar.js 自动生成，请勿手动修改）
     sidebar: {
+      "/化工与钢铁AI转型实战规划/": [
+            {
+                  "text": "化工与钢铁AI转型",
+                  "items": [
+                        {
+                              "text": "概览",
+                              "link": "/化工与钢铁AI转型实战规划/"
+                        },
+                        {
+                              "text": "按周区间学习计划（W1–W24）",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "概览",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/"
+                                    },
+                                    {
+                                          "text": "01｜第 1–2 周：Python工程化、异步网关与2核4G基建",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/01_第01至02周_Python工程化与2核4G流式网关"
+                                    },
+                                    {
+                                          "text": "02｜第 3–5 周：化工钢铁DCS时序清洗与预测建模",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/02_第03至05周_化工钢铁时序数据清洗与预测建模"
+                                    },
+                                    {
+                                          "text": "03｜第 6–9 周：工业复杂文档RAG与知识图谱复活",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/03_第06至09周_工业复杂文档RAG与知识图谱复活"
+                                    },
+                                    {
+                                          "text": "04｜第 10–13 周：LangGraph编排、MCP与CopilotKit工作台",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/04_第10至13周_LangGraph编排与CopilotKit前端工作台"
+                                    },
+                                    {
+                                          "text": "05｜第 14–16 周：化工钢铁双旗舰上线、评测与求职冲刺",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/05_第14至16周_双旗舰产品上线评测与求职冲刺"
+                                    },
+                                    {
+                                          "text": "06｜第 17–24 周：6个月稳健版周区间拆解与高阶深化",
+                                          "link": "/化工与钢铁AI转型实战规划/按周区间学习计划/06_第17至24周_6个月稳健版拆分与高阶多智能体深化"
+                                    }
+                              ]
+                        },
+                        {
+                              "text": "技术底座与数据库专册",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "01｜2核4G云服务器AI边界与WeKnora/FastGPT选型指南",
+                                          "link": "/化工与钢铁AI转型实战规划/技术底座与架构专册/01_2核4G云服务器AI实战边界与工具选型指南"
+                                    },
+                                    {
+                                          "text": "02｜工业知识库与知识图谱：从knowledge-llm源码到实战",
+                                          "link": "/化工与钢铁AI转型实战规划/技术底座与架构专册/02_工业知识库与知识图谱深度解析_从knowledge-llm到实战"
+                                    },
+                                    {
+                                          "text": "03｜CopilotKit与AG-UI前端转Agent核心实战手册",
+                                          "link": "/化工与钢铁AI转型实战规划/技术底座与架构专册/03_CopilotKit与AG-UI前端转Agent核心实战手册"
+                                    },
+                                    {
+                                          "text": "04｜工业AI与Agent必学「五大数据库体系」学习路线",
+                                          "link": "/化工与钢铁AI转型实战规划/技术底座与架构专册/04_工业AI与Agent五大数据库学习路线"
+                                    }
+                              ]
+                        },
+                        {
+                              "text": "化工与钢铁实战产品全案",
+                              "collapsed": false,
+                              "items": [
+                                    {
+                                          "text": "01｜化工(ChemGuard)与钢铁(SteelTwin)双领域Agent产品全案与打磨手册",
+                                          "link": "/化工与钢铁AI转型实战规划/实战产品与打磨专册/01_化工与钢铁双领域Agent实战产品全案与打磨手册"
+                                    }
+                              ]
+                        }
+                  ]
+            }
+      ],
       "/江苏省考备考/": [
             {
                   "text": "江苏省考备考",
@@ -881,6 +960,11 @@ export default defineConfig({
 
   // Head 配置
   head: [
+    [
+      'script',
+      { id: 'default-light-migration' },
+      `try{if(!localStorage.getItem('vp-default-light-v1')){localStorage.setItem('vp-default-light-v1','1');if(localStorage.getItem('vitepress-theme-appearance')==='auto'){localStorage.setItem('vitepress-theme-appearance','light')}}}catch(e){}`
+    ],
     ['link', { rel: 'icon', href: '/my-blog-knowledge/favicon.ico' }],
     ['meta', { name: 'theme-color', content: '#3eaf7c' }],
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
